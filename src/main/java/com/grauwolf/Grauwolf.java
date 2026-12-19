@@ -3,13 +3,17 @@ package com.grauwolf;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.event.entity.EntityMountEvent;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -35,6 +39,16 @@ public class Grauwolf {
     public Grauwolf(IEventBus bus) {
         ENTITIES.register(bus);
         ITEMS.register(bus);
+        bus.addListener((RegisterPayloadHandlersEvent e) -> e.registrar("1")
+                .playToServer(PilotPayload.TYPE, PilotPayload.CODEC, PilotPayload::handle));
+        // バニラの Shift 降車は止める（Shift は機体のしゃがみ）。サーバー側だけで止めないと表示がずれる
+        NeoForge.EVENT_BUS.addListener((EntityMountEvent e) -> {
+            if (e.isDismounting() && !e.getLevel().isClientSide && e.getEntityBeingMounted() instanceof GrauwolfEntity mech
+                    && mech.isAlive() && e.getEntityMounting() instanceof Player pilot && pilot.isAlive()
+                    && pilot.isShiftKeyDown() && !mech.dismounting) {
+                e.setCanceled(true);
+            }
+        });
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(K7.get(), GrauwolfEntity.createAttributes().build()));
         bus.addListener((BuildCreativeModeTabContentsEvent e) -> {
             if (e.getTabKey() == CreativeModeTabs.SPAWN_EGGS) e.accept(SPAWN_EGG.get());

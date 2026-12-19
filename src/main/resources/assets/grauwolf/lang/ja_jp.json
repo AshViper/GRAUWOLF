@@ -1,4 +1,7 @@
 {
   "entity.grauwolf.k7_grauwolf": "K-7 グラウヴォルフ",
-  "item.grauwolf.k7_grauwolf_spawn_egg": "K-7 グラウヴォルフのスポーンエッグ"
+  "item.grauwolf.k7_grauwolf_spawn_egg": "K-7 グラウヴォルフのスポーンエッグ",
+  "key.grauwolf.dismount": "降車",
+  "key.categories.grauwolf": "GRAUWOLF",
+  "message.grauwolf.dismount": "%sで降りる"
 }

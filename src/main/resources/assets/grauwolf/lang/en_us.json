@@ -1,4 +1,7 @@
 {
   "entity.grauwolf.k7_grauwolf": "K-7 GRAUWOLF",
-  "item.grauwolf.k7_grauwolf_spawn_egg": "K-7 GRAUWOLF Spawn Egg"
+  "item.grauwolf.k7_grauwolf_spawn_egg": "K-7 GRAUWOLF Spawn Egg",
+  "key.grauwolf.dismount": "Dismount",
+  "key.categories.grauwolf": "GRAUWOLF",
+  "message.grauwolf.dismount": "Press %s to dismount"
 }

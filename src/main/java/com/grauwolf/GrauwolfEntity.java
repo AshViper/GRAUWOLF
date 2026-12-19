@@ -1,5 +1,8 @@
 package com.grauwolf;
 
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -26,6 +29,9 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 
 /** AI を持たない Mob。搭乗者がそのまま操縦する。 */
 public class GrauwolfEntity extends Mob implements GeoEntity {
+    // バニラは降車を取り消すと Shift 状態を消すので、しゃがみは機体が自分で持って全員に同期する
+    private static final EntityDataAccessor<Boolean> SNEAKING =
+            SynchedEntityData.defineId(GrauwolfEntity.class, EntityDataSerializers.BOOLEAN);
     // 無人ならしゃがんでハッチを開け、最後の姿勢で止まる（召喚直後と降車後で共通。別の待機曲へ繋ぐと切り替えで動く）
     private static final RawAnimation EMPTY = RawAnimation.begin().thenPlayAndHold("crouch");
 
@@ -34,6 +40,8 @@ public class GrauwolfEntity extends Mob implements GeoEntity {
     private static final RawAnimation DASH = RawAnimation.begin().thenLoop("dash");
     private static final RawAnimation JUMP = RawAnimation.begin().thenPlayAndHold("jump");
     private static final RawAnimation LAND = RawAnimation.begin().thenPlayAndHold("land");
+    private static final RawAnimation SNEAK = RawAnimation.begin().thenPlayAndHold("sneak");
+    private static final RawAnimation SNEAK_WALK = RawAnimation.begin().thenLoop("sneak_walk");
 
     private static final int STAND_TICKS = 60;   // stand_up の長さ
     private static final int WINDUP_TICKS = 8;   // jump が沈み切って伸び始めるまで
@@ -53,6 +61,7 @@ public class GrauwolfEntity extends Mob implements GeoEntity {
     private int gait; // 直前の移動アニメ 0:静止 1:歩き 2:ダッシュ
     /** 描画中の胴体の揺れ。操縦者のクライアントだけが持つ。 */
     public Vec3 seatOffset;
+    boolean dismounting; // 降車キーでの降車中（Shift を押していても通す）
 
     public GrauwolfEntity(EntityType<? extends Mob> type, Level level) {
         super(type, level);
@@ -89,6 +98,7 @@ public class GrauwolfEntity extends Mob implements GeoEntity {
             jumpTicks = 0;
             throttle = 0;
             dashInput = jumpInput = false;
+            if (!level().isClientSide) setSneaking(false);
             seatOffset = null;
             gait = 0;
         }
@@ -102,6 +112,26 @@ public class GrauwolfEntity extends Mob implements GeoEntity {
         } else {
             airTicks++;
         }
+    }
+
+    void dismountPilot(Player pilot) {
+        dismounting = true;
+        pilot.stopRiding();
+        dismounting = false;
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(SNEAKING, false);
+    }
+
+    public void setSneaking(boolean value) {
+        entityData.set(SNEAKING, value);
+    }
+
+    private boolean sneaking() {
+        return isVehicle() && entityData.get(SNEAKING);
     }
 
     private boolean busy() {
@@ -119,7 +149,7 @@ public class GrauwolfEntity extends Mob implements GeoEntity {
         yRotO = getYRot();
         yBodyRot = yHeadRot = getYRot();
 
-        if (jumpTicks == 0 && jumpInput && onGround() && !busy()) {
+        if (jumpTicks == 0 && jumpInput && onGround() && !busy() && !sneaking()) {
             jumpTicks = 1;
         } else if (jumpTicks > 0) {
             jumpTicks++;
@@ -141,6 +171,7 @@ public class GrauwolfEntity extends Mob implements GeoEntity {
 
     @Override
     protected float getRiddenSpeed(Player player) {
+        if (sneaking()) return 0.045F;
         return dashInput && throttle > 0 ? 0.21F : 0.09F;
     }
 
@@ -203,13 +234,15 @@ public class GrauwolfEntity extends Mob implements GeoEntity {
         if (jumping) return state.setAndContinue(JUMP);
         if (landTicks > 0) return state.setAndContinue(LAND);
 
+        boolean sneak = sneaking();
         // 操縦中は入力を離したら静止へ直行する（減速中に歩きが挟まり直さない）。閾値は行き来しないよう上下で変える
         double speed = Math.hypot(getX() - xo, getZ() - zo) * 20;
         boolean released = getControllingPassenger() instanceof Player pilot && pilot.isLocalPlayer()
                 && pilot.zza == 0 && pilot.xxa == 0;
-        if (released || speed < (gait == 0 ? 1.2 : 0.5)) gait = 0;
+        if (released || speed < (gait != 0 ? 0.5 : sneak ? 0.6 : 1.2)) gait = 0;
         else gait = speed > (gait == 2 ? 4.5 : 6) ? 2 : 1;
         // shortcut: 後退も前進の歩きを流す。気になるなら逆再生の walk_back を追加
+        if (sneak) return state.setAndContinue(gait == 0 ? SNEAK : SNEAK_WALK);
         if (gait == 2) return state.setAndContinue(DASH);
         if (gait == 1) return state.setAndContinue(WALK);
         return PlayState.STOP;

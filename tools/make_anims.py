@@ -216,6 +216,9 @@ def gait(length, stride, lift, duty, drop, bob, lean, sway, roll, swing, keys=20
     return out
 
 
+# 操縦中の Shift: 足を着けたまま腰を落として低く構える
+sneak = [(t, frame(drop=20, lean=-7, arm=(12, 12))) for t in (0, 0.5)]
+sneak_walk = gait(1.6, stride=14, lift=7, duty=0.6, drop=20, bob=1.2, lean=-7, sway=2.5, roll=1.5, swing=5)
 walk = gait(1.5, stride=18, lift=10, duty=0.6, drop=7, bob=2.2, lean=-3, sway=2.5, roll=2, swing=9)
 dash = gait(1.0, stride=23, lift=17, duty=0.42, drop=11, bob=3.5, lean=-13, sway=1.5, roll=2, swing=20)
 # ジャンプ: 0.4 秒深く沈んで（ゲーム側もここで離陸）、脚を伸ばし、空中で畳んで保持
@@ -234,6 +237,7 @@ land = timeline(1.0, 0.1,
 bb["animations"] = [animation("crouch", "hold", 3.0, crouch), animation("idle_empty", "loop", 6.0, empty),
                     animation("stand_up", "hold", 3.0, stand), animation("walk", "loop", 1.5, walk),
                     animation("dash", "loop", 1.0, dash), animation("jump", "hold", 1.2, jump),
-                    animation("land", "once", 1.0, land)]
+                    animation("land", "once", 1.0, land),
+                    animation("sneak", "hold", 0.5, sneak), animation("sneak_walk", "loop", 1.6, sneak_walk)]
 P.BB.write_text(json.dumps(bb, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
 print("ok", [a["name"] for a in bb["animations"]])

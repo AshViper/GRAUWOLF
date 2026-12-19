@@ -76,11 +76,11 @@ def frame(drop=0, lean=0, sway=0, roll=0, feet=None, arm=(0, 0), hatch=0, bottom
         t = toe[i]
         if side == "R" and k:  # 膝をつく脚は IK では表せないので、片膝の角度へ混ぜる
             a, b, t = a + (KNEEL[0] - a) * k, b + (KNEEL[1] - b) * k, t + (BACK_TOE - t) * k
-            for _ in range(40):  # 途中の姿勢が地面に潜らないよう、すねを後ろへ逃がす
+            for _ in range(320):  # 途中の姿勢が地面に潜らないよう、すねを後ろへ逃がす
                 trial = {**pose, thigh: rx(a), shin: rx(b), foot: rx(-a - b + t)}
                 if lowest(trial, SHANK + FOOT) > -1:
                     break
-                b -= 2
+                b -= 0.25
         pose[thigh], pose[shin], pose[foot] = rx(a), rx(b), rx(-a - b + t)
     body = B["Body"]["origin"]
     for i, name in enumerate(ARMS):  # 腕は Body の子ではないので、肩の移動をここで追わせる
@@ -90,10 +90,44 @@ def frame(drop=0, lean=0, sway=0, roll=0, feet=None, arm=(0, 0), hatch=0, bottom
     return pose
 
 
+def resample(keys, length, loop, step=0.025):
+    """折れ線のキーを行き過ぎない 3 次曲線（単調 Hermite）で細かく打ち直す。loop は端もつなぐ"""
+    if len(keys) < 3:
+        return keys
+    ts, vs = [t for t, _ in keys], [v for _, v in keys]
+    if loop:  # 最後のキーは最初と同じ姿勢
+        ts = [ts[-2] - length] + ts + [length + ts[1]]
+        vs = [vs[-2]] + vs + [vs[1]]
+    d = [(b - a) / (t1 - t0) for a, b, t0, t1 in zip(vs, vs[1:], ts, ts[1:])]
+    m = [0.0] + [2 * p * q / (p + q) if p * q > 0 else 0.0 for p, q in zip(d, d[1:])] + [0.0]
+    out, i = [], 0
+    for n in range(math.ceil(length / step) + 1):
+        t = min(n * step, length)
+        while i < len(ts) - 2 and t > ts[i + 1]:
+            i += 1
+        h = ts[i + 1] - ts[i]
+        u = max(0.0, min(1.0, (t - ts[i]) / h))
+        out.append((t, (2 * u**3 - 3 * u**2 + 1) * vs[i] + (u**3 - 2 * u**2 + u) * h * m[i]
+                    + (3 * u**2 - 2 * u**3) * vs[i + 1] + (u**3 - u**2) * h * m[i + 1]))
+    return out
+
+
+assert all(0 <= v <= 1 for _, v in resample([(0, 0), (0.1, 0), (0.2, 1), (0.5, 1)], 0.5, False))
+
+
 def animation(name, loop, length, frames):
     """frames: [(時刻, 姿勢)]。キーは Blockbench の符号で書く"""
-    animators = {}
+    curves, smoothed = {}, {}
     for t, pose in frames:
+        for bone, channels in pose.items():
+            for channel, v in channels.items():
+                for i in range(3):
+                    curves.setdefault((bone, channel, i), []).append((t, v[i]))
+    for (bone, channel, i), keys in curves.items():
+        for t, v in resample(keys, length, loop == "loop"):
+            smoothed.setdefault(t, {}).setdefault(bone, {}).setdefault(channel, [0, 0, 0])[i] = v
+    animators = {}
+    for t, pose in sorted(smoothed.items()):
         for bone, channels in pose.items():
             for channel, v in channels.items():
                 k = [-v[0], -v[1], v[2]] if channel == "rotation" else [-v[0], v[1], v[2]]
@@ -216,6 +250,31 @@ def gait(length, stride, lift, duty, drop, bob, lean, sway, roll, swing, keys=20
     return out
 
 
+# 横移動: 脚を前後に振らず、股の左右回転で踏み出して寄せる。d は +1 が右
+def strafe(d, length=1.0, stride=12, lift=10, duty=0.6, drop=9, keys=20):
+    height = B["Thigh"]["origin"][1] - ANKLE["R"][1]
+
+    def foot(p):
+        if p < duty:  # 接地: 進む側から反対側へ等速で流れる
+            return d * stride * (1 - 2 * p / duty), 0
+        s = (p - duty) / (1 - duty)
+        return d * stride * (2 * smooth(s) - 1), lift * math.sin(math.pi * s) ** 0.8
+
+    out = []
+    for i in range(keys + 1):
+        p = (i % keys) / keys
+        feet = foot(p), foot((p + 0.5) % 1)
+        pose = frame(drop=drop + 1.8 * math.cos(4 * math.pi * (p - 0.1)), lean=-4, roll=-2 * d,
+                     feet=tuple((up, 0) for _, up in feet), arm=(8, 8))
+        for side, (x, _) in zip("RL", feet):
+            thigh, _, ankle = LEGS[side]
+            z = math.degrees(math.asin(x / height))
+            pose[thigh]["rotation"][2] = z
+            pose[ankle]["rotation"][2] = -z  # 足裏は水平のまま
+        out.append((length * i / keys, pose))
+    return out
+
+
 # 操縦中の Shift: 足を着けたまま腰を落として低く構える
 sneak = [(t, frame(drop=20, lean=-7, arm=(12, 12))) for t in (0, 0.5)]
 sneak_walk = gait(1.6, stride=14, lift=7, duty=0.6, drop=20, bob=1.2, lean=-7, sway=2.5, roll=1.5, swing=5)
@@ -228,16 +287,94 @@ jump = timeline(1.2, 0.1,
                 arm=[(0, 0), (0.35, 22), (0.6, -16), (1.2, -8)],
                 tuck=[(0.45, 0), (1.0, 16)],
                 back=[(0.45, 0), (0.6, 5), (1.0, 3)])
+
+
+# ダッシュジャンプ: 前傾のまま短く沈んで蹴り出し、空中は右脚を前へ振り出して左脚を後ろへ流す
+def leap():
+    keys = dict(drop=[(0, 11), (0.35, 22), (0.6, 2), (1.2, 8)],
+                lean=[(0, -13), (0.35, -20), (0.6, -16), (1.2, -10)],
+                arm_r=[(0, 0), (0.35, 20), (0.6, -28), (1.2, -20)],
+                arm_l=[(0, 0), (0.35, 20), (0.6, 38), (1.2, 26)],
+                up_r=[(0.35, 0), (0.6, 8), (0.9, 18)], back_r=[(0, -10), (0.35, -4), (0.6, -14), (1.2, -18)],
+                up_l=[(0.35, 0), (0.6, 2), (0.9, 14)], back_l=[(0, 10), (0.35, 6), (0.6, 18), (1.2, 20)])
+    out = []
+    for i in range(13):
+        v = {k: track(i / 10, keys_) for k, keys_ in keys.items()}
+        out.append((i / 10, frame(drop=v["drop"], lean=v["lean"], arm=(v["arm_r"], v["arm_l"]),
+                                  feet=((v["up_r"], v["back_r"]), (v["up_l"], v["back_l"])))))
+    return out
+
+
 land = timeline(1.0, 0.1,
                 drop=[(0, 4), (0.2, 24), (0.55, 6), (0.75, 8), (1.0, 0)],
                 lean=[(0, -5), (0.25, -16), (0.7, 1), (1.0, 0)],
                 arm=[(0, -8), (0.25, 18), (1.0, 0)],
                 tuck=[(0, 8), (0.1, 0)])
 
-bb["animations"] = [animation("crouch", "hold", 3.0, crouch), animation("idle_empty", "loop", 6.0, empty),
+# 左クリックのストレート。上半身だけを動かすので、脚は歩きのまま重ねられる
+def fist(twist=0, lean=0, r=(0, 0, 0), l=(0, 0, 0)):
+    """twist: 胴のひねり(+ で右肩が前)。r / l は (肩の振り上げ, 肘の曲げ, 肩の水平回し)"""
+    body = [lean, twist, 0]
+    pose = {"Body": {"rotation": body}}
+    for name, lower, (up, bend, yaw) in (("Rarm", "Lower arm", r), ("Larm", "Lower_arm2", l)):
+        o = B[name]["origin"]
+        q = P.rotate(o, B["Body"]["origin"], body)
+        pose[name] = {"rotation": [lean + up, twist + yaw, 0], "position": [q[j] - o[j] for j in range(3)]}
+        pose[lower] = rx(bend)
+    return pose
+
+
+GUARD = (30, 90, 0)  # 打っていない側の腕は胸の前で構える
+punch_right = [(0, fist()), (0.2, fist(-22, 2, r=(-25, 110, 0), l=(40, 80, 0))),
+               (0.35, fist(26, -9, r=(92, 4, -10), l=GUARD)), (0.5, fist(24, -8, r=(88, 8, -10), l=GUARD)),
+               (0.8, fist())]
+punch_left = [(0, fist()), (0.2, fist(22, 2, l=(-25, 110, 0), r=(40, 80, 0))),
+              (0.35, fist(-26, -9, l=(92, 4, 10), r=GUARD)), (0.5, fist(-24, -8, l=(88, 8, 10), r=GUARD)),
+              (0.8, fist())]
+
+# 搭乗: 身を屈めて右手を差し出す → 握り込んで胸へ引き上げる → ハッチを一度大きく開いて迎え、落ち着く
+# （手の位置は GrauwolfEntity の HAND_REACH / HAND_LIFT と対応。値はしゃがみ姿勢からの置き換え）
+def board_track(keys, make):
+    return [(t, make(v)) for t, v in keys]
+
+
+BOARD = {
+    "Rarm": [(0, (0, 0)), (0.15, (-14, 8)), (0.5, (50, 35)), (0.7, (50, 35)), (1.3, (75, 30)), (1.5, (75, 30)),
+             (1.8, (0, 0))],
+    "Lower arm": [(0, 0), (0.15, 30), (0.5, 0), (0.7, 6), (1.3, 0), (1.5, 0), (1.8, 0)],
+    "Larm": [(0, 0), (0.5, -18), (1.3, -10), (1.8, 0)],
+    "Lower_arm2": [(0, 0), (0.5, 34), (1.3, 18), (1.8, 0)],
+    "Body": [(0, -10), (0.15, -7), (0.55, -18), (0.75, -17), (1.3, -6), (1.55, -12), (1.8, -10)],
+    "hatch": [(0, OPEN), (0.6, OPEN), (1.0, OPEN + 14), (1.5, OPEN + 12), (1.8, OPEN)],
+    "Bottomhatch": [(0, LOW), (0.6, LOW), (1.0, LOW - 9), (1.5, LOW - 7), (1.8, LOW)],
+}
+board = [(t, {name: {"rotation": [v[0], v[1], 0] if isinstance(v, tuple) else [v, 0, 0]}})
+         for name, keys in BOARD.items() for t, v in keys]
+
+merged = {}
+for t, pose in board:
+    merged.setdefault(t, {}).update(pose)
+board = sorted(merged.items())
+
+# 召喚の登場: 脚を開いて降下 → 深く沈んで着地し踏ん張る → 立て直してから、いつもの片膝でハッチを開ける
+deploy_fall = [(t, frame(drop=8, lean=lean, arm=(arm, arm), feet=((20, -6), (13, 10))))
+               for t, lean, arm in ((0, -6, -30), (0.3, -8, -36), (0.6, -6, -30))]
+deploy_land = timeline(2.0, 0.05,
+                       drop=[(0, 6), (0.15, 27), (0.3, 23), (0.45, 25), (0.95, 24), (1.65, -0.5), (2.0, 0)],
+                       lean=[(0, -8), (0.15, -24), (0.4, -18), (0.95, -19), (1.65, 4), (2.0, 0)],
+                       arm=[(0, -30), (0.15, 34), (0.45, 26), (0.95, 28), (1.65, -6), (2.0, 0)])
+deploy_land += [(round(t + 2.0, 3), pose) for t, pose in crouch if t > 0]
+bb["animations"] = [animation("deploy_fall", "loop", 0.6, deploy_fall), animation("deploy_land", "hold", 5.0, deploy_land),
+                    animation("crouch", "hold", 3.0, crouch), animation("idle_empty", "loop", 6.0, empty),
                     animation("stand_up", "hold", 3.0, stand), animation("walk", "loop", 1.5, walk),
-                    animation("dash", "loop", 1.0, dash), animation("jump", "hold", 1.2, jump),
+                    animation("dash", "loop", 1.0, dash),
+                    animation("strafe_right", "loop", 1.0, strafe(1)),
+                    animation("strafe_left", "loop", 1.0, strafe(-1)), animation("jump", "hold", 1.2, jump),
+                    animation("dash_jump", "hold", 1.2, leap()),
                     animation("land", "once", 1.0, land),
-                    animation("sneak", "hold", 0.5, sneak), animation("sneak_walk", "loop", 1.6, sneak_walk)]
+                    animation("sneak", "hold", 0.5, sneak), animation("sneak_walk", "loop", 1.6, sneak_walk),
+                    animation("punch_right", "once", 0.8, punch_right),
+                    animation("punch_left", "once", 0.8, punch_left),
+                    animation("board", "once", 1.8, board)]
 P.BB.write_text(json.dumps(bb, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
 print("ok", [a["name"] for a in bb["animations"]])

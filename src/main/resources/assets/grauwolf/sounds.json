@@ -1,0 +1,147 @@
+{
+  "thruster": {
+    "subtitle": "subtitles.grauwolf.thruster",
+    "sounds": [
+      "grauwolf:thruster_0"
+    ]
+  },
+  "land": {
+    "subtitle": "subtitles.grauwolf.land",
+    "sounds": [
+      "grauwolf:land_0"
+    ]
+  },
+  "land_metal": {
+    "subtitle": "subtitles.grauwolf.land_metal",
+    "sounds": [
+      "grauwolf:land_metal_0"
+    ]
+  },
+  "servo": {
+    "subtitle": "subtitles.grauwolf.servo",
+    "sounds": [
+      "grauwolf:servo_0"
+    ]
+  },
+  "grab": {
+    "subtitle": "subtitles.grauwolf.grab",
+    "sounds": [
+      "grauwolf:grab_0"
+    ]
+  },
+  "hatch_open": {
+    "subtitle": "subtitles.grauwolf.hatch_open",
+    "sounds": [
+      "grauwolf:hatch_open_0"
+    ]
+  },
+  "hatch_close": {
+    "subtitle": "subtitles.grauwolf.hatch_close",
+    "sounds": [
+      "grauwolf:hatch_close_0"
+    ]
+  },
+  "boot": {
+    "subtitle": "subtitles.grauwolf.boot",
+    "sounds": [
+      "grauwolf:boot_0"
+    ]
+  },
+  "step": {
+    "subtitle": "subtitles.grauwolf.step",
+    "sounds": [
+      "grauwolf:step_0",
+      "grauwolf:step_1",
+      "grauwolf:step_2"
+    ]
+  },
+  "punch_swing": {
+    "subtitle": "subtitles.grauwolf.punch_swing",
+    "sounds": [
+      "grauwolf:punch_swing_0"
+    ]
+  },
+  "punch_hit": {
+    "subtitle": "subtitles.grauwolf.punch_hit",
+    "sounds": [
+      "grauwolf:punch_hit_0",
+      "grauwolf:punch_hit_1",
+      "grauwolf:punch_hit_2"
+    ]
+  },
+  "voice_pilot": {
+    "subtitle": "subtitles.grauwolf.voice_pilot",
+    "sounds": [
+      "grauwolf:voice/pilot"
+    ]
+  },
+  "voice_ready": {
+    "subtitle": "subtitles.grauwolf.voice_ready",
+    "sounds": [
+      "grauwolf:voice/ready"
+    ]
+  },
+  "voice_dismount": {
+    "subtitle": "subtitles.grauwolf.voice_dismount",
+    "sounds": [
+      "grauwolf:voice/dismount"
+    ]
+  },
+  "voice_drop": {
+    "subtitle": "subtitles.grauwolf.voice_drop",
+    "sounds": [
+      "grauwolf:voice/drop"
+    ]
+  },
+  "voice_hatch": {
+    "subtitle": "subtitles.grauwolf.voice_hatch",
+    "sounds": [
+      "grauwolf:voice/hatch"
+    ]
+  },
+  "voice_damage": {
+    "subtitle": "subtitles.grauwolf.voice_damage",
+    "sounds": [
+      "grauwolf:voice/damage"
+    ]
+  },
+  "voice_warning": {
+    "subtitle": "subtitles.grauwolf.voice_warning",
+    "sounds": [
+      "grauwolf:voice/warning"
+    ]
+  },
+  "voice_critical": {
+    "subtitle": "subtitles.grauwolf.voice_critical",
+    "sounds": [
+      "grauwolf:voice/critical"
+    ]
+  },
+  "jump": {
+    "subtitle": "subtitles.grauwolf.jump",
+    "sounds": [
+      "grauwolf:jump_0"
+    ]
+  },
+  "jump_land": {
+    "subtitle": "subtitles.grauwolf.jump_land",
+    "sounds": [
+      "grauwolf:jump_land_0",
+      "grauwolf:jump_land_1"
+    ]
+  },
+  "hurt": {
+    "subtitle": "subtitles.grauwolf.hurt",
+    "sounds": [
+      "grauwolf:hurt_0",
+      "grauwolf:hurt_1",
+      "grauwolf:hurt_2"
+    ]
+  },
+  "destroy": {
+    "subtitle": "subtitles.grauwolf.destroy",
+    "sounds": [
+      "grauwolf:destroy_0"
+    ]
+  }
+}

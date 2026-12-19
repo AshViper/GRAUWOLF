@@ -69,6 +69,8 @@ public final class AutoShot {
             return;
         }
         if (mc.player == null || mc.getSingleplayerServer() == null) return;
+        // 裏に回った窓がポーズ画面を出すと、撮影も射撃もできない
+        if (mc.screen instanceof net.minecraft.client.gui.screens.PauseScreen) mc.setScreen(null);
         if (wait > 0) {
             wait--;
             return;
@@ -92,6 +94,14 @@ public final class AutoShot {
         } catch (RuntimeException e) {
             LOG.error("[autoshot] FAIL {}", line, e);
         }
+    }
+
+    // 音は画面に写らないので、鳴った機体の SE をログに残す
+    @SubscribeEvent
+    public static void onSound(net.neoforged.neoforge.client.event.sound.PlaySoundEvent event) {
+        if (script == null || event.getSound() == null) return;
+        var id = event.getSound().getLocation();
+        if (id.getNamespace().equals("grauwolf")) LOG.info("[autoshot] SOUND {} t={}", id.getPath(), Minecraft.getInstance().level.getGameTime());
     }
 
     private static void run(Minecraft mc, String line) {
@@ -124,7 +134,23 @@ public final class AutoShot {
                 case "front" -> CameraType.THIRD_PERSON_FRONT;
                 default -> CameraType.FIRST_PERSON;
             });
+            // 騎乗中は /tp すると降りてしまうので、向きは直接変える
+            case "look" -> {
+                mc.player.setYRot(Float.parseFloat(a[1]));
+                mc.player.setXRot(Float.parseFloat(a[2]));
+            }
+            // TaCZ のリロードキーは生の入力を見るので、直接呼ぶ
+            case "reload" -> {
+                try {
+                    Class<?> type = Class.forName("com.tacz.guns.api.client.gameplay.IClientPlayerGunOperator");
+                    Object op = type.getMethod("fromLocalPlayer", net.minecraft.client.player.LocalPlayer.class).invoke(null, mc.player);
+                    type.getMethod("reload").invoke(op);
+                } catch (ReflectiveOperationException e) {
+                    throw new IllegalStateException(e);
+                }
+            }
             case "hud" -> mc.options.hideGui = a[1].equals("off");
+            case "hitbox" -> mc.getEntityRenderDispatcher().setRenderHitBoxes(a[1].equals("on"));
             default -> throw new IllegalArgumentException("unknown step " + a[0]);
         }
     }

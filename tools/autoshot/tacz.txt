@@ -1,0 +1,71 @@
+# TaCZ の銃を機体に持たせて、見た目と射撃を確認（run/autoshot/mods に TaCZ が必要）
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/tp @s 0 -60 0 0 0
+/give @s tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:ak47",GunFireMode:"AUTO",GunCurrentAmmoCount:30,HasBulletInBarrel:1b}]
+/summon grauwolf:k7_grauwolf 0 -60 8 {Rotation:[0f,0f],Tags:["g"]}
+wait 70
+# 右クリックで持たせる
+/tp @s 0 -60 5.5 0 0
+wait 20
+shot before_give
+key key.use
+wait 20
+/data get entity @e[tag=g,limit=1] HandItems
+/data get entity @s SelectedItem
+shot after_give
+/give @s tacz:ammo[minecraft:custom_data={AmmoId:"tacz:762x39"}] 60
+# サバイバルでリロードが持ち物の弾を使うことも見る
+/gamemode survival
+/ride @s mount @e[tag=g,limit=1]
+wait 130
+camera first
+look 0 0
+wait 10
+shot cockpit
+camera front
+look 0 0
+wait 15
+shot front
+camera back
+look 45 10
+wait 30
+shot twist
+camera first
+/summon iron_golem 0 -60 28 {NoAI:1b,Tags:["t"]}
+look 0 15
+wait 30
+down key.attack
+wait 3
+shot firing
+wait 20
+up key.attack
+wait 20
+/data get entity @e[tag=g,limit=1] HandItems
+/execute as @e[tag=t] run data get entity @s Health
+/execute as @e[tag=g] run data get entity @s Health
+key key.grauwolf.reload
+wait 15
+shot reload
+wait 80
+/data get entity @e[tag=g,limit=1] HandItems
+/data get entity @s Inventory
+# 降りて、素手の Shift 右クリックで返してもらう
+key key.grauwolf.dismount
+wait 40
+/tp @s 0 -60 5.5 0 0
+wait 40
+/item replace entity @s weapon.mainhand with air
+look 0 -25
+down key.sneak
+wait 5
+key key.use
+wait 10
+up key.sneak
+/data get entity @s SelectedItem
+/data get entity @e[tag=g,limit=1] HandItems
+/data get entity @s Inventory
+/data get entity @s Pos
+shot returned

@@ -1,0 +1,54 @@
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/tp @s 0 -60 -6 0 -18
+wait 40
+# 登場（着地とハッチ）
+/summon grauwolf:k7_grauwolf 0 -60 14
+wait 40
+shot 01_impact
+wait 79
+shot 02_hatch
+wait 40
+/ride @s mount @e[type=grauwolf:k7_grauwolf,limit=1]
+wait 130
+camera back
+wait 30
+down key.forward
+wait 40
+shot 03_walk
+down key.sprint
+wait 30
+shot 04_dash
+up key.sprint
+up key.forward
+wait 30
+key key.jump
+wait 12
+shot 05_jump
+wait 14
+shot 06_land
+wait 6
+shot 06b_land
+wait 40
+/execute at @e[type=grauwolf:k7_grauwolf] run summon iron_golem ^ ^ ^5 {NoAI:1b}
+wait 10
+key key.attack
+wait 11
+shot 07_punch
+wait 30
+/kill @e[type=iron_golem]
+wait 30
+/damage @e[type=grauwolf:k7_grauwolf,limit=1] 30
+wait 3
+shot 08_hurt
+wait 20
+/data merge entity @e[type=grauwolf:k7_grauwolf,limit=1] {Health:40f}
+wait 60
+shot 09_critical
+/kill @e[type=grauwolf:k7_grauwolf]
+wait 9
+shot 10_dying
+wait 14
+shot 11_destroy

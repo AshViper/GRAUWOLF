@@ -1,0 +1,1628 @@
+{
+ "schema": "sound-effects/1",
+ "title": "GRAUWOLF SE",
+ "sounds": [
+  {
+   "id": "step",
+   "category": "impact",
+   "notes": "",
+   "layers": [
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "332661",
+      "offset": 0.023,
+      "cents": -600
+     },
+     "start": 0.0,
+     "length": 0.4,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       0.15,
+       1,
+       "cos"
+      ],
+      [
+       0.4,
+       0
+      ]
+     ]
+    },
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "346692",
+      "offset": 0.481,
+      "cents": -600
+     },
+     "start": 0.0,
+     "length": 0.4,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       0.15,
+       1,
+       "cos"
+      ],
+      [
+       0.4,
+       0
+      ]
+     ]
+    }
+   ],
+   "variants": 3
+  },
+  {
+   "id": "land",
+   "category": "impact",
+   "notes": "",
+   "layers": [
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "332661",
+      "offset": 0.023,
+      "cents": -900
+     },
+     "start": 0.0,
+     "length": 0.9,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       0.315,
+       1,
+       "cos"
+      ],
+      [
+       0.9,
+       0
+      ]
+     ]
+    },
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "346692",
+      "offset": 0.481,
+      "cents": -900
+     },
+     "start": 0.0,
+     "length": 0.9,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       0.315,
+       1,
+       "cos"
+      ],
+      [
+       0.9,
+       0
+      ]
+     ]
+    },
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "149966"
+     },
+     "start": 0.0,
+     "length": 0.7,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       0.6599999999999999,
+       1,
+       "cos"
+      ],
+      [
+       0.7,
+       0
+      ]
+     ],
+     "filter": {
+      "type": "lowpass",
+      "cutoff": 250,
+      "q": 0.7071
+     }
+    },
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "406197",
+      "cents": -800
+     },
+     "start": 0.0,
+     "length": 1.2,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       1.16,
+       1,
+       "cos"
+      ],
+      [
+       1.2,
+       0
+      ]
+     ],
+     "gain_db": -4
+    }
+   ]
+  },
+  {
+   "id": "jump",
+   "category": "impact",
+   "notes": "",
+   "layers": [
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "234782",
+      "cents": -400
+     },
+     "start": 0.0,
+     "length": 0.5,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       0.46,
+       1,
+       "cos"
+      ],
+      [
+       0.5,
+       0
+      ]
+     ]
+    },
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "332661",
+      "offset": 0.023,
+      "cents": -500
+     },
+     "start": 0.0,
+     "length": 0.3,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       0.105,
+       1,
+       "cos"
+      ],
+      [
+       0.3,
+       0
+      ]
+     ],
+     "gain_db": -5
+    }
+   ]
+  },
+  {
+   "id": "jump_land",
+   "category": "impact",
+   "notes": "",
+   "layers": [
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "332661",
+      "offset": 0.023,
+      "cents": -900
+     },
+     "start": 0.0,
+     "length": 0.6,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       0.21,
+       1,
+       "cos"
+      ],
+      [
+       0.6,
+       0
+      ]
+     ]
+    },
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "346692",
+      "offset": 0.481,
+      "cents": -900
+     },
+     "start": 0.0,
+     "length": 0.6,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       0.21,
+       1,
+       "cos"
+      ],
+      [
+       0.6,
+       0
+      ]
+     ]
+    },
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "149966"
+     },
+     "start": 0.0,
+     "length": 0.45,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       0.41000000000000003,
+       1,
+       "cos"
+      ],
+      [
+       0.45,
+       0
+      ]
+     ],
+     "gain_db": -2,
+     "filter": {
+      "type": "lowpass",
+      "cutoff": 180,
+      "q": 0.7071
+     }
+    },
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "48980",
+      "cents": -700
+     },
+     "start": 0.0,
+     "length": 0.4,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       0.36000000000000004,
+       1,
+       "cos"
+      ],
+      [
+       0.4,
+       0
+      ]
+     ],
+     "gain_db": -10
+    }
+   ],
+   "variants": 2
+  },
+  {
+   "id": "hurt",
+   "category": "impact",
+   "notes": "",
+   "layers": [
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "319529",
+      "cents": -700
+     },
+     "start": 0.0,
+     "length": 0.45,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       0.41000000000000003,
+       1,
+       "cos"
+      ],
+      [
+       0.45,
+       0
+      ]
+     ]
+    },
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "164220",
+      "cents": -500
+     },
+     "start": 0.0,
+     "length": 0.45,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       0.41000000000000003,
+       1,
+       "cos"
+      ],
+      [
+       0.45,
+       0
+      ]
+     ],
+     "gain_db": -4
+    }
+   ],
+   "variants": 3
+  },
+  {
+   "id": "destroy",
+   "category": "impact",
+   "notes": "",
+   "layers": [
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "406197",
+      "cents": -800
+     },
+     "start": 0.0,
+     "length": 2.0,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       1.96,
+       1,
+       "cos"
+      ],
+      [
+       2.0,
+       0
+      ]
+     ]
+    },
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "149966"
+     },
+     "start": 0.0,
+     "length": 1.2,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       1.16,
+       1,
+       "cos"
+      ],
+      [
+       1.2,
+       0
+      ]
+     ],
+     "filter": {
+      "type": "lowpass",
+      "cutoff": 250,
+      "q": 0.7071
+     }
+    },
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "48980",
+      "cents": -900
+     },
+     "start": 0.15,
+     "length": 1.4,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       1.3599999999999999,
+       1,
+       "cos"
+      ],
+      [
+       1.4,
+       0
+      ]
+     ],
+     "gain_db": -4
+    },
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "346692",
+      "offset": 0.481,
+      "cents": -1000
+     },
+     "start": 0.0,
+     "length": 0.9,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       0.315,
+       1,
+       "cos"
+      ],
+      [
+       0.9,
+       0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "land_metal",
+   "category": "impact",
+   "notes": "",
+   "layers": [
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "48980",
+      "cents": -700
+     },
+     "start": 0.0,
+     "length": 1.2,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       1.16,
+       1,
+       "cos"
+      ],
+      [
+       1.2,
+       0
+      ]
+     ]
+    },
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "164562",
+      "cents": -800
+     },
+     "start": 0.02,
+     "length": 1.4,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       1.3599999999999999,
+       1,
+       "cos"
+      ],
+      [
+       1.4,
+       0
+      ]
+     ],
+     "gain_db": -8
+    },
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "149966"
+     },
+     "start": 0.0,
+     "length": 0.4,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       0.36000000000000004,
+       1,
+       "cos"
+      ],
+      [
+       0.4,
+       0
+      ]
+     ],
+     "gain_db": -6,
+     "filter": {
+      "type": "lowpass",
+      "cutoff": 250,
+      "q": 0.7071
+     }
+    }
+   ]
+  },
+  {
+   "id": "servo",
+   "category": "impact",
+   "notes": "",
+   "layers": [
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "386202",
+      "offset": 0.3,
+      "cents": -700
+     },
+     "start": 0.0,
+     "length": 0.8,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       0.76,
+       1,
+       "cos"
+      ],
+      [
+       0.8,
+       0
+      ]
+     ]
+    },
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "234782",
+      "cents": -500
+     },
+     "start": 0.0,
+     "length": 0.8,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       0.76,
+       1,
+       "cos"
+      ],
+      [
+       0.8,
+       0
+      ]
+     ],
+     "gain_db": -9
+    }
+   ]
+  },
+  {
+   "id": "grab",
+   "category": "impact",
+   "notes": "",
+   "layers": [
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-eval",
+      "file": "345066",
+      "cents": -500
+     },
+     "start": 0.0,
+     "length": 0.8,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       0.76,
+       1,
+       "cos"
+      ],
+      [
+       0.8,
+       0
+      ]
+     ]
+    },
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "386218",
+      "cents": -600
+     },
+     "start": 0.03,
+     "length": 0.7,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       0.6599999999999999,
+       1,
+       "cos"
+      ],
+      [
+       0.7,
+       0
+      ]
+     ],
+     "gain_db": -5
+    },
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "149966"
+     },
+     "start": 0.0,
+     "length": 0.2,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       0.16,
+       1,
+       "cos"
+      ],
+      [
+       0.2,
+       0
+      ]
+     ],
+     "gain_db": -8,
+     "filter": {
+      "type": "lowpass",
+      "cutoff": 250,
+      "q": 0.7071
+     }
+    }
+   ]
+  },
+  {
+   "id": "hatch_open",
+   "category": "impact",
+   "notes": "",
+   "layers": [
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "234782",
+      "cents": -200
+     },
+     "start": 0.0,
+     "length": 1.2,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       1.16,
+       1,
+       "cos"
+      ],
+      [
+       1.2,
+       0
+      ]
+     ],
+     "gain_db": -4
+    },
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "386203",
+      "cents": -500
+     },
+     "start": 0.1,
+     "length": 1.1,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       1.06,
+       1,
+       "cos"
+      ],
+      [
+       1.1,
+       0
+      ]
+     ]
+    },
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "369924",
+      "cents": -500
+     },
+     "start": 0.05,
+     "length": 1.4,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       1.3599999999999999,
+       1,
+       "cos"
+      ],
+      [
+       1.4,
+       0
+      ]
+     ],
+     "gain_db": -10
+    }
+   ]
+  },
+  {
+   "id": "hatch_close",
+   "category": "impact",
+   "notes": "",
+   "layers": [
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "48980",
+      "cents": -400
+     },
+     "start": 0.18,
+     "length": 1.1,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       1.06,
+       1,
+       "cos"
+      ],
+      [
+       1.1,
+       0
+      ]
+     ]
+    },
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-eval",
+      "file": "345066",
+      "cents": -600
+     },
+     "start": 0.16,
+     "length": 0.9,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       0.86,
+       1,
+       "cos"
+      ],
+      [
+       0.9,
+       0
+      ]
+     ],
+     "gain_db": -3
+    },
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "234782",
+      "cents": 200
+     },
+     "start": 0.0,
+     "length": 0.5,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       0.46,
+       1,
+       "cos"
+      ],
+      [
+       0.5,
+       0
+      ]
+     ],
+     "gain_db": -12
+    },
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "149966"
+     },
+     "start": 0.18,
+     "length": 0.35,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       0.31,
+       1,
+       "cos"
+      ],
+      [
+       0.35,
+       0
+      ]
+     ],
+     "gain_db": -6,
+     "filter": {
+      "type": "lowpass",
+      "cutoff": 250,
+      "q": 0.7071
+     }
+    }
+   ]
+  },
+  {
+   "id": "boot",
+   "category": "impact",
+   "notes": "",
+   "layers": [
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-eval",
+      "file": "345066",
+      "cents": -200
+     },
+     "start": 0.0,
+     "length": 0.5,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       0.46,
+       1,
+       "cos"
+      ],
+      [
+       0.5,
+       0
+      ]
+     ],
+     "gain_db": -4
+    },
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "398675",
+      "cents": -400
+     },
+     "start": 0.15,
+     "length": 2.6,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.9,
+       1
+      ],
+      [
+       2.0,
+       1,
+       "cos"
+      ],
+      [
+       2.6,
+       0
+      ]
+     ],
+     "gain_db": -3
+    },
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "386271",
+      "cents": -900
+     },
+     "start": 0.3,
+     "length": 0.75,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       0.71,
+       1,
+       "cos"
+      ],
+      [
+       0.75,
+       0
+      ]
+     ],
+     "gain_db": -9
+    },
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "386204",
+      "cents": -300
+     },
+     "start": 1.7,
+     "length": 0.7,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       0.6599999999999999,
+       1,
+       "cos"
+      ],
+      [
+       0.7,
+       0
+      ]
+     ],
+     "gain_db": -8
+    }
+   ]
+  },
+  {
+   "id": "thruster",
+   "category": "impact",
+   "notes": "",
+   "layers": [
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "264031",
+      "offset": 0.3,
+      "cents": -200
+     },
+     "start": 0.0,
+     "length": 2.2,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.3,
+       1
+      ],
+      [
+       1.6,
+       1,
+       "cos"
+      ],
+      [
+       2.2,
+       0
+      ]
+     ],
+     "gain_db": -3
+    },
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "244926",
+      "cents": -700
+     },
+     "start": 0.0,
+     "length": 2.2,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       2.16,
+       1,
+       "cos"
+      ],
+      [
+       2.2,
+       0
+      ]
+     ],
+     "gain_db": -6
+    },
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "219466",
+      "offset": 10.5
+     },
+     "start": 0.0,
+     "length": 2.2,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.25,
+       1
+      ],
+      [
+       1.7,
+       1,
+       "cos"
+      ],
+      [
+       2.2,
+       0
+      ]
+     ],
+     "gain_db": -4,
+     "filter": {
+      "type": "lowpass",
+      "cutoff": 1500,
+      "q": 0.7071
+     }
+    }
+   ]
+  },
+  {
+   "id": "punch_swing",
+   "category": "impact",
+   "notes": "",
+   "layers": [
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-eval",
+      "file": "398608",
+      "offset": 1.42,
+      "cents": -900
+     },
+     "start": 0.0,
+     "length": 0.55,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       0.51,
+       1,
+       "cos"
+      ],
+      [
+       0.55,
+       0
+      ]
+     ]
+    },
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "386204",
+      "cents": -800
+     },
+     "start": 0.0,
+     "length": 0.5,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       0.46,
+       1,
+       "cos"
+      ],
+      [
+       0.5,
+       0
+      ]
+     ],
+     "gain_db": -9
+    },
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "234782",
+      "cents": -700
+     },
+     "start": 0.0,
+     "length": 0.45,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       0.41000000000000003,
+       1,
+       "cos"
+      ],
+      [
+       0.45,
+       0
+      ]
+     ],
+     "gain_db": -10
+    }
+   ]
+  },
+  {
+   "id": "punch_hit",
+   "category": "impact",
+   "notes": "",
+   "layers": [
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "164561",
+      "cents": -900
+     },
+     "start": 0.0,
+     "length": 0.9,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       0.86,
+       1,
+       "cos"
+      ],
+      [
+       0.9,
+       0
+      ]
+     ]
+    },
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "332661",
+      "cents": -300
+     },
+     "start": 0.0,
+     "length": 0.45,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       0.41000000000000003,
+       1,
+       "cos"
+      ],
+      [
+       0.45,
+       0
+      ]
+     ]
+    },
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "48980",
+      "cents": -200
+     },
+     "start": 0.0,
+     "length": 0.8,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       0.76,
+       1,
+       "cos"
+      ],
+      [
+       0.8,
+       0
+      ]
+     ],
+     "gain_db": -6
+    },
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "149966"
+     },
+     "start": 0.0,
+     "length": 0.35,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       0.31,
+       1,
+       "cos"
+      ],
+      [
+       0.35,
+       0
+      ]
+     ],
+     "gain_db": -2,
+     "filter": {
+      "type": "lowpass",
+      "cutoff": 250,
+      "q": 0.7071
+     }
+    },
+    {
+     "source": {
+      "type": "sample",
+      "library": "fsd50k-dev",
+      "file": "348937",
+      "offset": 0.29
+     },
+     "start": 0.0,
+     "length": 0.3,
+     "env": [
+      [
+       0,
+       0,
+       "cos"
+      ],
+      [
+       0.003,
+       1
+      ],
+      [
+       0.26,
+       1,
+       "cos"
+      ],
+      [
+       0.3,
+       0
+      ]
+     ],
+     "gain_db": -6
+    }
+   ],
+   "variants": 3
+  }
+ ],
+ "variants": 1
+}

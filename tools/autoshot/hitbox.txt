@@ -1,0 +1,60 @@
+# 当たり判定の箱と、部位への被弾を確認
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/tp @s 0 -60 0 0 0
+/summon grauwolf:k7_grauwolf 0 -60 12 {Rotation:[180f,0f],Tags:["g"]}
+wait 140
+hitbox on
+hud off
+/tp @s 0 -59 2 0 0
+wait 40
+shot empty_front
+/tp @s -10 -59 12 -90 0
+wait 40
+shot empty_side
+hud on
+# 徒歩で足を殴る（本体の箱の外に出ている部分）
+/tp @s -1.4 -60 10.5 0 45
+wait 20
+key key.attack
+wait 20
+/execute as @e[tag=g] run data get entity @s Health
+/tp @s 0 -60 4 0 0
+/give @s tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:ak47",GunFireMode:"AUTO",GunCurrentAmmoCount:30,HasBulletInBarrel:1b}]
+wait 30
+# 徒歩で胴を撃つ
+look 0 -20
+wait 10
+down key.tacz.shoot.desc
+wait 10
+up key.tacz.shoot.desc
+wait 20
+/execute as @e[tag=g] run data get entity @s Health
+/data merge entity @e[tag=g,limit=1] {Health:500f}
+/ride @s mount @e[tag=g,limit=1]
+wait 140
+camera front
+look 180 0
+wait 20
+shot seated_front
+camera back
+look 135 10
+wait 20
+shot seated_quarter
+# 操縦中に撃って自機が削れないこと（正面と真下）
+camera first
+look 180 0
+wait 10
+down key.tacz.shoot.desc
+wait 10
+up key.tacz.shoot.desc
+look 180 75
+wait 10
+down key.tacz.shoot.desc
+wait 10
+up key.tacz.shoot.desc
+wait 20
+/execute as @e[tag=g] run data get entity @s Health
+/data get entity @s SelectedItem

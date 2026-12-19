@@ -1,0 +1,2 @@
+Sound effects: layered from CC0 1.0 recordings in FSD50K (Freesound). Built by tools/sfx/build.py.
+Voice lines: synthesized with Irodori-TTS (Aratako/Irodori-TTS-v4.1-Small). Built by tools/voice/build.py.

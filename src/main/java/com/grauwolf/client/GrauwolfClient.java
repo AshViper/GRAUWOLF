@@ -12,6 +12,7 @@ public class GrauwolfClient {
     @SubscribeEvent
     public static void keys(RegisterKeyMappingsEvent event) {
         event.register(GrauwolfControls.DISMOUNT);
+        event.register(GrauwolfControls.RELOAD);
     }
 
     // モデルの全高は 123.6px（7.73 ブロック）。設定値の 8.4m に合わせる

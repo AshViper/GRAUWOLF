@@ -1,0 +1,19 @@
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/tp @s 0 -60 -6 0 -22
+wait 40
+/summon grauwolf:k7_grauwolf 0 -60 14
+wait 12
+shot fall
+wait 24
+shot impact
+wait 10
+shot brace
+wait 30
+shot rise
+wait 40
+shot kneel
+wait 40
+shot open

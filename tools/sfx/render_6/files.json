@@ -1,0 +1,102 @@
+[
+ {
+  "path": ".gdignore",
+  "bytes": 0,
+  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ {
+  "path": "audition.html",
+  "bytes": 2328773,
+  "sha256": "f9734f44cb1e513c4e4d6fa6f90656f6e3f6b42fcabf85102147aaae48f04177"
+ },
+ {
+  "path": "check.json",
+  "bytes": 19760,
+  "sha256": "615f7dc7171dde2735e72392e6881737cd0d0797b5c82fefc25bff525974e872"
+ },
+ {
+  "path": "master/boot_01.wav",
+  "bytes": 395462,
+  "sha256": "46bd30c6a8923d5014395affe6380fc76c512c719b4edf897fb65544b648f697"
+ },
+ {
+  "path": "master/grab_01.wav",
+  "bytes": 114546,
+  "sha256": "c6246b28e0a646d78824a30e4505664d49b56b50dc159c719f9ff3349b539589"
+ },
+ {
+  "path": "master/hatch_close_01.wav",
+  "bytes": 187724,
+  "sha256": "309833db3dcb0ff3449d32cba0bec8c39692f910ed033ae460d8a1527ef2d46e"
+ },
+ {
+  "path": "master/hatch_open_01.wav",
+  "bytes": 208508,
+  "sha256": "23630194439ed4aa42d33d919523252dd57ae2d2c7d6f60ca462c38d1b576e71"
+ },
+ {
+  "path": "master/land_01.wav",
+  "bytes": 375036,
+  "sha256": "473300cd4b909fce226874d3d7db3db5de113650c831483a90491b9148486f60"
+ },
+ {
+  "path": "master/land_metal_01.wav",
+  "bytes": 188154,
+  "sha256": "7ee8eff88872bd98ae476ce930becaa5e527c6a402a7097a642d5e6eac638739"
+ },
+ {
+  "path": "master/punch_hit_01.wav",
+  "bytes": 129384,
+  "sha256": "4116a1d5dcbee3cd392b9b980cf7b14b2f47cb709e52bca8c2e9e0eb59c24d07"
+ },
+ {
+  "path": "master/punch_hit_02.wav",
+  "bytes": 129384,
+  "sha256": "38bc46d9be4024cd1771e1c0cf7b7ce2469dae361f948a7263658669edec09ba"
+ },
+ {
+  "path": "master/punch_hit_03.wav",
+  "bytes": 129384,
+  "sha256": "cbe4de413b85ddbe1c6dd00135ef970703da309bd231597e0c315b96e240d412"
+ },
+ {
+  "path": "master/punch_swing_01.wav",
+  "bytes": 83240,
+  "sha256": "d8edd6e26c1c91649642d813e894c71bacb3798e68d38558fa0f510a62cb67be"
+ },
+ {
+  "path": "master/servo_01.wav",
+  "bytes": 115818,
+  "sha256": "9d682fb1511c1c65e46e73fc4448cfee443855f91dd1faa64aa47572a2008499"
+ },
+ {
+  "path": "master/step_01.wav",
+  "bytes": 56142,
+  "sha256": "4a19c872389ac2543f14104c1bcc14965f6b5a0c22a035c3c9a44318a2c05952"
+ },
+ {
+  "path": "master/step_02.wav",
+  "bytes": 56142,
+  "sha256": "86cb0f138c7b74b7480f04031da85f0811a066cfe9075ad8c333ab57e15bed12"
+ },
+ {
+  "path": "master/step_03.wav",
+  "bytes": 56142,
+  "sha256": "a33dbabc48e02c8d50d41554bed4b008d9493a768163f55e624a46828d5aec0e"
+ },
+ {
+  "path": "master/thruster_01.wav",
+  "bytes": 322934,
+  "sha256": "022594986a8420bbac2a4133bca551dfb82170b5d63babe06188975cf8bfbb8c"
+ },
+ {
+  "path": "report.json",
+  "bytes": 159,
+  "sha256": "ffef3e89b3099d80028da82dbfc162dcb5d9449ef17ebc99b1e940ad2e73c7cd"
+ },
+ {
+  "path": "resolved.json",
+  "bytes": 51891,
+  "sha256": "88d38e2997fa3276e0a25a43f833bb108466d54c095488d6f76f110dc2f108a3"
+ }
+]

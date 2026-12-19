@@ -1,0 +1,47 @@
+# TaCZ: 照準サイトとリロードの腕の動き
+# TaCZ の銃を機体に持たせて、見た目と射撃を確認（run/autoshot/mods に TaCZ が必要）
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/tp @s 0 -60 0 0 0
+/give @s tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:ak47",GunFireMode:"AUTO",GunCurrentAmmoCount:5,HasBulletInBarrel:1b}]
+/summon grauwolf:k7_grauwolf 0 -60 8 {Rotation:[0f,0f],Tags:["g"]}
+wait 70
+/ride @s mount @e[tag=g,limit=1]
+wait 130
+camera first
+look 0 0
+wait 10
+shot cockpit
+/give @s tacz:ammo[minecraft:custom_data={AmmoId:"tacz:762x39"}] 64
+look 0 0
+wait 10
+down key.tacz.aim.desc
+wait 20
+shot aim
+up key.tacz.aim.desc
+wait 20
+camera front
+look 30 5
+wait 30
+shot hold
+reload
+wait 10
+shot reload1
+wait 12
+shot reload2
+wait 12
+shot reload3
+wait 14
+shot reload4
+wait 40
+shot done
+camera first
+look 0 10
+wait 20
+key key.tacz.shoot.desc
+wait 10
+reload
+wait 20
+shot reload_cockpit

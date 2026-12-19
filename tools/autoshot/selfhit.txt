@@ -1,0 +1,121 @@
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/tp @s 0 -60 0 0 0
+/give @s tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:ai_awp",GunFireMode:"SEMI",GunCurrentAmmoCount:200,HasBulletInBarrel:1b}]
+/summon grauwolf:k7_grauwolf 0 -60 8 {Rotation:[0f,0f],Tags:["g"]}
+wait 70
+/ride @s mount @e[tag=g,limit=1]
+wait 130
+camera first
+/give @s tacz:ammo[minecraft:custom_data={AmmoId:"tacz:762x39"}] 64
+look 0 0
+wait 10
+down key.tacz.aim.desc
+wait 20
+shot aim
+up key.tacz.aim.desc
+wait 20
+camera front
+look 30 5
+wait 30
+shot hold
+reload
+wait 10
+shot reload1
+wait 12
+shot reload2
+wait 12
+shot reload3
+wait 14
+shot reload4
+wait 40
+shot done
+camera first
+wait 10
+look 0 0
+wait 20
+down key.tacz.shoot.desc
+wait 40
+up key.tacz.shoot.desc
+wait 40
+/say AIM 0 0
+/execute as @e[tag=g] run data get entity @s Health
+/data get entity @s Health
+look 0 35
+wait 20
+down key.tacz.shoot.desc
+wait 40
+up key.tacz.shoot.desc
+wait 40
+/say AIM 0 35
+/execute as @e[tag=g] run data get entity @s Health
+/data get entity @s Health
+look 0 60
+wait 20
+down key.tacz.shoot.desc
+wait 40
+up key.tacz.shoot.desc
+wait 40
+/say AIM 0 60
+/execute as @e[tag=g] run data get entity @s Health
+/data get entity @s Health
+look 40 30
+wait 20
+down key.tacz.shoot.desc
+wait 40
+up key.tacz.shoot.desc
+wait 40
+/say AIM 40 30
+/execute as @e[tag=g] run data get entity @s Health
+/data get entity @s Health
+look -60 30
+wait 20
+down key.tacz.shoot.desc
+wait 40
+up key.tacz.shoot.desc
+wait 40
+/say AIM -60 30
+/execute as @e[tag=g] run data get entity @s Health
+/data get entity @s Health
+look 90 50
+wait 20
+down key.tacz.shoot.desc
+wait 40
+up key.tacz.shoot.desc
+wait 40
+/say AIM 90 50
+/execute as @e[tag=g] run data get entity @s Health
+/data get entity @s Health
+look 180 40
+wait 20
+down key.tacz.shoot.desc
+wait 40
+up key.tacz.shoot.desc
+wait 40
+/say AIM 180 40
+/execute as @e[tag=g] run data get entity @s Health
+/data get entity @s Health
+look 0 89
+wait 20
+down key.tacz.shoot.desc
+wait 40
+up key.tacz.shoot.desc
+wait 40
+/say AIM 0 89
+/execute as @e[tag=g] run data get entity @s Health
+/data get entity @s Health
+down key.forward
+down key.sprint
+look 0 20
+wait 20
+down key.tacz.shoot.desc
+wait 10
+up key.tacz.shoot.desc
+wait 30
+/say AIM run
+up key.forward
+up key.sprint
+/execute as @e[tag=g] run data get entity @s Health
+/data get entity @s SelectedItem

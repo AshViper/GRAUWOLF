@@ -1,0 +1,49 @@
+# 機体の SE が鳴るかをログ（SOUND 行）で確認する
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/tp @s 0 -60 0 0 0
+/say DEPLOY
+/summon grauwolf:k7_grauwolf 0 -60 12
+wait 140
+shot deployed
+/kill @e[type=!player]
+/summon grauwolf:k7_grauwolf 0 -60 8 {Rotation:[0f,0f],Tags:["g"]}
+wait 70
+/ride @s mount @e[tag=g,limit=1]
+wait 110
+/say WALK
+down key.forward
+wait 45
+/say DASH
+down key.sprint
+wait 45
+up key.sprint
+up key.forward
+wait 20
+/say JUMP
+key key.jump 4
+wait 50
+/say SNEAK
+down key.sneak
+wait 20
+down key.forward
+wait 40
+up key.forward
+up key.sneak
+wait 20
+/say PUNCH
+/summon iron_golem ~ ~ ~5 {NoAI:1b}
+key key.attack
+wait 30
+/say HURT
+/damage @e[tag=g,limit=1] 5 minecraft:generic
+wait 20
+shot riding
+/say DISMOUNT
+key key.grauwolf.dismount 3
+wait 30
+/say DESTROY
+/kill @e[tag=g]
+wait 30

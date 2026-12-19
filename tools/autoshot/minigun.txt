@@ -1,0 +1,47 @@
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/tp @s 0 -60 0 0 0
+/give @s tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:minigun",GunFireMode:"AUTO",GunCurrentAmmoCount:100,HasBulletInBarrel:1b}]
+/summon grauwolf:k7_grauwolf 0 -60 8 {Rotation:[0f,0f],Tags:["g"]}
+wait 70
+/ride @s mount @e[tag=g,limit=1]
+wait 130
+camera first
+/give @s tacz:ammo[minecraft:custom_data={AmmoId:"tacz:762x39"}] 64
+look 0 0
+wait 10
+down key.tacz.aim.desc
+wait 20
+shot aim
+up key.tacz.aim.desc
+wait 20
+camera front
+look 30 5
+wait 30
+shot hold
+reload
+wait 10
+shot reload1
+wait 12
+shot reload2
+wait 12
+shot reload3
+wait 14
+shot reload4
+wait 40
+shot done
+camera first
+look 0 0
+wait 20
+shot mg_cockpit
+camera front
+look 30 5
+wait 30
+shot mg_front
+camera back
+look 70 20
+wait 30
+shot mg_back
+camera first

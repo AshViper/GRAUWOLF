@@ -1,0 +1,19 @@
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/tp @s 0 -60 0 0 10
+/summon grauwolf:k7_grauwolf 0 -60 8 {Rotation:[0f,0f],Tags:["g"]}
+wait 70
+/ride @s mount @e[tag=g,limit=1]
+wait 90
+/summon iron_golem 0 -60 13 {NoAI:1b,Tags:["t"]}
+key key.attack
+wait 7
+shot right
+wait 30
+key key.attack
+wait 7
+shot left
+wait 30
+/execute as @e[tag=t] run data get entity @s Health

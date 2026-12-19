@@ -1,0 +1,781 @@
+{
+ "level": {
+  "mode": "match",
+  "ceiling_dbtp": -1.0,
+  "target_lufs": -17.289609413199397,
+  "limited_by": "step_01",
+  "held": false,
+  "next": {
+   "sound": "step",
+   "rise_db": 5.22,
+   "then": "punch_hit_01"
+  }
+ },
+ "files": [
+  {
+   "duration_s": 0.3895625,
+   "sample_peak_db": -1.0002785411261441,
+   "true_peak_db": -1.0000238644050599,
+   "brief_lufs": -17.289609373113418,
+   "max_momentary_lufs": -20.283358383061405,
+   "integrated_lufs": -20.283358383061405,
+   "onset_ms": 3.8333333333333335,
+   "strike_ms": 11.0,
+   "strike_rise_ms": 17.0,
+   "ending": {
+    "last_ms_rel_db": -115.19465241816847,
+    "last_10ms_rel_db": -68.16000825480083,
+    "cut": false
+   },
+   "dc_offset": 0.0005963721934012076,
+   "clipped": 0,
+   "bands": {
+    "low": 0.9240491131700785,
+    "mid": 0.0759411572267461,
+    "high": 9.729603175359004e-06
+   },
+   "centroid_hz": 82.93166065815545,
+   "stereo": null,
+   "file": "master/step_01.wav",
+   "sound": "step",
+   "clicks": []
+  },
+  {
+   "duration_s": 0.3895625,
+   "sample_peak_db": -1.0002797029448454,
+   "true_peak_db": -1.0000245574948543,
+   "brief_lufs": -17.28960940249297,
+   "max_momentary_lufs": -20.283358413559508,
+   "integrated_lufs": -20.283358413559508,
+   "onset_ms": 3.8333333333333335,
+   "strike_ms": 11.0,
+   "strike_rise_ms": 17.0,
+   "ending": {
+    "last_ms_rel_db": -114.55095758892173,
+    "last_10ms_rel_db": -68.1598266303128,
+    "cut": false
+   },
+   "dc_offset": 0.0005963726205375463,
+   "clipped": 0,
+   "bands": {
+    "low": 0.9240491197355002,
+    "mid": 0.07594115068968744,
+    "high": 9.7295748123657e-06
+   },
+   "centroid_hz": 82.93165893140535,
+   "stereo": null,
+   "file": "master/step_02.wav",
+   "sound": "step",
+   "clicks": []
+  },
+  {
+   "duration_s": 0.3895625,
+   "sample_peak_db": -1.0002797029448454,
+   "true_peak_db": -1.0000245165921298,
+   "brief_lufs": -17.289609342836737,
+   "max_momentary_lufs": -20.28335835124859,
+   "integrated_lufs": -20.28335835124859,
+   "onset_ms": 3.8333333333333335,
+   "strike_ms": 11.0,
+   "strike_rise_ms": 17.0,
+   "ending": {
+    "last_ms_rel_db": -114.55095758892173,
+    "last_10ms_rel_db": -68.15990564168084,
+    "cut": false
+   },
+   "dc_offset": 0.0005963721360246844,
+   "clipped": 0,
+   "bands": {
+    "low": 0.924049113713094,
+    "mid": 0.07594115670173922,
+    "high": 9.729585166834287e-06
+   },
+   "centroid_hz": 82.9316605047447,
+   "stereo": null,
+   "file": "master/step_03.wav",
+   "sound": "step",
+   "clicks": []
+  },
+  {
+   "duration_s": 2.6041041666666667,
+   "sample_peak_db": -4.924109958524189,
+   "true_peak_db": -4.9028890369285305,
+   "brief_lufs": -17.28960942574649,
+   "max_momentary_lufs": -17.74392226577904,
+   "integrated_lufs": -21.407093491582817,
+   "onset_ms": 1.6041666666666667,
+   "strike_ms": 14.0,
+   "strike_rise_ms": 7.0,
+   "ending": {
+    "last_ms_rel_db": -93.1259020655084,
+    "last_10ms_rel_db": -67.51514333397087,
+    "cut": false
+   },
+   "dc_offset": 9.165726340347207e-07,
+   "clipped": 0,
+   "bands": {
+    "low": 0.7686850097858166,
+    "mid": 0.23037883578743237,
+    "high": 0.0009361544267510733
+   },
+   "centroid_hz": 238.90977837249153,
+   "stereo": null,
+   "file": "master/land_01.wav",
+   "sound": "land",
+   "clicks": [
+    0.084
+   ]
+  },
+  {
+   "duration_s": 1.3063125,
+   "sample_peak_db": -3.5109572876801125,
+   "true_peak_db": -3.5107674639507147,
+   "brief_lufs": -17.28960940782199,
+   "max_momentary_lufs": -18.36335740566516,
+   "integrated_lufs": -21.893172045992987,
+   "onset_ms": 10.583333333333334,
+   "strike_ms": 16.0,
+   "strike_rise_ms": 846.0,
+   "ending": {
+    "last_ms_rel_db": -94.62217393177562,
+    "last_10ms_rel_db": -75.31633983963734,
+    "cut": false
+   },
+   "dc_offset": -8.115349718138922e-08,
+   "clipped": 0,
+   "bands": {
+    "low": 0.8375514904739029,
+    "mid": 0.15646233963795278,
+    "high": 0.005986169888144348
+   },
+   "centroid_hz": 270.7804529025847,
+   "stereo": null,
+   "file": "master/land_metal_01.wav",
+   "sound": "land_metal",
+   "clicks": []
+  },
+  {
+   "duration_s": 0.8039791666666667,
+   "sample_peak_db": -4.541643656426893,
+   "true_peak_db": -4.35598130495565,
+   "brief_lufs": -17.289609461870207,
+   "max_momentary_lufs": -18.31719237740496,
+   "integrated_lufs": -20.780076765443336,
+   "onset_ms": 40.395833333333336,
+   "strike_ms": 231.0,
+   "strike_rise_ms": 236.0,
+   "ending": {
+    "last_ms_rel_db": -127.91155443572484,
+    "last_10ms_rel_db": -44.998554341086674,
+    "cut": false
+   },
+   "dc_offset": 6.566998229017281e-08,
+   "clipped": 0,
+   "bands": {
+    "low": 4.1696874342208534e-05,
+    "mid": 0.4444584132442937,
+    "high": 0.5554998898813641
+   },
+   "centroid_hz": 5346.128968814073,
+   "stereo": null,
+   "file": "master/servo_01.wav",
+   "sound": "servo",
+   "clicks": []
+  },
+  {
+   "duration_s": 0.7951458333333333,
+   "sample_peak_db": -2.955888662455205,
+   "true_peak_db": -2.9417167881577515,
+   "brief_lufs": -17.289609398184993,
+   "max_momentary_lufs": -18.095895363583953,
+   "integrated_lufs": -19.463399075568283,
+   "onset_ms": 10.6875,
+   "strike_ms": 16.0,
+   "strike_rise_ms": 330.0,
+   "ending": {
+    "last_ms_rel_db": -92.72032761495142,
+    "last_10ms_rel_db": -64.82205792995669,
+    "cut": false
+   },
+   "dc_offset": 7.482290511566433e-07,
+   "clipped": 0,
+   "bands": {
+    "low": 0.6118737252277958,
+    "mid": 0.34886639299639866,
+    "high": 0.03925988177580552
+   },
+   "centroid_hz": 838.5989286255232,
+   "stereo": null,
+   "file": "master/grab_01.wav",
+   "sound": "grab",
+   "clicks": []
+  },
+  {
+   "duration_s": 1.4476666666666667,
+   "sample_peak_db": -4.983916307929261,
+   "true_peak_db": -4.983726484199864,
+   "brief_lufs": -17.289609450327546,
+   "max_momentary_lufs": -17.917001532732634,
+   "integrated_lufs": -20.4830685312537,
+   "onset_ms": 48.395833333333336,
+   "strike_ms": 103.0,
+   "strike_rise_ms": 0.0,
+   "ending": {
+    "last_ms_rel_db": -107.46928178422246,
+    "last_10ms_rel_db": -73.13471918181881,
+    "cut": false
+   },
+   "dc_offset": 1.9306662223757948e-08,
+   "clipped": 0,
+   "bands": {
+    "low": 0.02299244080347692,
+    "mid": 0.30806053032749825,
+    "high": 0.6689470288690248
+   },
+   "centroid_hz": 6666.0350100022915,
+   "stereo": null,
+   "file": "master/hatch_open_01.wav",
+   "sound": "hatch_open",
+   "clicks": []
+  },
+  {
+   "duration_s": 1.3033333333333332,
+   "sample_peak_db": -3.9538952822968128,
+   "true_peak_db": -3.953705458567412,
+   "brief_lufs": -17.289609377134976,
+   "max_momentary_lufs": -18.393578738003463,
+   "integrated_lufs": -21.684556217153187,
+   "onset_ms": 117.54166666666667,
+   "strike_ms": 196.0,
+   "strike_rise_ms": 710.0,
+   "ending": {
+    "last_ms_rel_db": -93.00896349528392,
+    "last_10ms_rel_db": -70.66505552275403,
+    "cut": false
+   },
+   "dc_offset": -2.0990629330315554e-06,
+   "clipped": 0,
+   "bands": {
+    "low": 0.793591555994884,
+    "mid": 0.19438003793154227,
+    "high": 0.012028406073573786
+   },
+   "centroid_hz": 343.4719510877764,
+   "stereo": null,
+   "file": "master/hatch_close_01.wav",
+   "sound": "hatch_close",
+   "clicks": []
+  },
+  {
+   "duration_s": 2.7459583333333333,
+   "sample_peak_db": -4.6199310565102625,
+   "true_peak_db": -4.619741232780865,
+   "brief_lufs": -17.289609422770415,
+   "max_momentary_lufs": -19.149432601184195,
+   "integrated_lufs": -23.99546999037067,
+   "onset_ms": 228.08333333333334,
+   "strike_ms": 280.0,
+   "strike_rise_ms": 1623.0,
+   "ending": {
+    "last_ms_rel_db": -103.75086738252296,
+    "last_10ms_rel_db": -76.0884468151981,
+    "cut": false
+   },
+   "dc_offset": 2.9846187238636945e-09,
+   "clipped": 0,
+   "bands": {
+    "low": 0.29557770840396835,
+    "mid": 0.6948823707531359,
+    "high": 0.009539920842895835
+   },
+   "centroid_hz": 601.5844641324867,
+   "stereo": null,
+   "file": "master/boot_01.wav",
+   "sound": "boot",
+   "clicks": []
+  },
+  {
+   "duration_s": 2.2422916666666666,
+   "sample_peak_db": -3.4832765586217924,
+   "true_peak_db": -3.4814668763537653,
+   "brief_lufs": -17.289609383564354,
+   "max_momentary_lufs": -17.690758391656974,
+   "integrated_lufs": -19.71542185259565,
+   "onset_ms": 24.875,
+   "strike_ms": 114.0,
+   "strike_rise_ms": 550.0,
+   "ending": {
+    "last_ms_rel_db": -92.91444702769041,
+    "last_10ms_rel_db": -70.6630996726349,
+    "cut": false
+   },
+   "dc_offset": 1.2885380065940651e-06,
+   "clipped": 0,
+   "bands": {
+    "low": 0.8170894592168446,
+    "mid": 0.18052162369793315,
+    "high": 0.0023889170852222255
+   },
+   "centroid_hz": 141.25414862553853,
+   "stereo": null,
+   "file": "master/thruster_01.wav",
+   "sound": "thruster",
+   "clicks": []
+  },
+  {
+   "duration_s": 0.57775,
+   "sample_peak_db": -4.479479692967756,
+   "true_peak_db": -4.422624929498188,
+   "brief_lufs": -17.28960944056404,
+   "max_momentary_lufs": -19.9740537387647,
+   "integrated_lufs": -21.110402138096497,
+   "onset_ms": 2.4583333333333335,
+   "strike_ms": 296.0,
+   "strike_rise_ms": 65.0,
+   "ending": {
+    "last_ms_rel_db": -92.9327494427952,
+    "last_10ms_rel_db": -70.66832354941909,
+    "cut": false
+   },
+   "dc_offset": -4.456137125237274e-06,
+   "clipped": 0,
+   "bands": {
+    "low": 0.027024143122947365,
+    "mid": 0.8966582057058876,
+    "high": 0.07631765117116512
+   },
+   "centroid_hz": 921.2449639662522,
+   "stereo": null,
+   "file": "master/punch_swing_01.wav",
+   "sound": "punch_swing",
+   "clicks": []
+  },
+  {
+   "duration_s": 0.8981875,
+   "sample_peak_db": -4.7580284312392545,
+   "true_peak_db": -4.677104858944316,
+   "brief_lufs": -17.28960950562613,
+   "max_momentary_lufs": -19.80737298197518,
+   "integrated_lufs": -22.227602182605334,
+   "onset_ms": 2.3541666666666665,
+   "strike_ms": 14.0,
+   "strike_rise_ms": 53.0,
+   "ending": {
+    "last_ms_rel_db": -113.7157695741921,
+    "last_10ms_rel_db": -70.50447281222472,
+    "cut": false
+   },
+   "dc_offset": -3.1318533598354997e-07,
+   "clipped": 0,
+   "bands": {
+    "low": 0.8752916328897243,
+    "mid": 0.121558526079598,
+    "high": 0.003149841030677663
+   },
+   "centroid_hz": 160.08347526888733,
+   "stereo": null,
+   "file": "master/punch_hit_01.wav",
+   "sound": "punch_hit",
+   "clicks": [
+    0.022
+   ]
+  },
+  {
+   "duration_s": 0.8981875,
+   "sample_peak_db": -4.7580284312392545,
+   "true_peak_db": -4.677105906765566,
+   "brief_lufs": -17.289609452102948,
+   "max_momentary_lufs": -19.80737293825185,
+   "integrated_lufs": -22.22760217945147,
+   "onset_ms": 2.3541666666666665,
+   "strike_ms": 14.0,
+   "strike_rise_ms": 53.0,
+   "ending": {
+    "last_ms_rel_db": -113.7157695741921,
+    "last_10ms_rel_db": -70.50450748770581,
+    "cut": false
+   },
+   "dc_offset": -3.1249684033030976e-07,
+   "clipped": 0,
+   "bands": {
+    "low": 0.8752916359569671,
+    "mid": 0.12155852309841933,
+    "high": 0.0031498409446135424
+   },
+   "centroid_hz": 160.0834756674919,
+   "stereo": null,
+   "file": "master/punch_hit_02.wav",
+   "sound": "punch_hit",
+   "clicks": [
+    0.022
+   ]
+  },
+  {
+   "duration_s": 0.8981875,
+   "sample_peak_db": -4.7580284312392545,
+   "true_peak_db": -4.677104856002697,
+   "brief_lufs": -17.289609481440863,
+   "max_momentary_lufs": -19.807372927831413,
+   "integrated_lufs": -22.227602035935103,
+   "onset_ms": 2.3541666666666665,
+   "strike_ms": 14.0,
+   "strike_rise_ms": 53.0,
+   "ending": {
+    "last_ms_rel_db": -112.88791587102759,
+    "last_10ms_rel_db": -70.50456875790172,
+    "cut": false
+   },
+   "dc_offset": -3.135392614599144e-07,
+   "clipped": 0,
+   "bands": {
+    "low": 0.8752916323801623,
+    "mid": 0.1215585260558969,
+    "high": 0.0031498415639408268
+   },
+   "centroid_hz": 160.08348276461302,
+   "stereo": null,
+   "file": "master/punch_hit_03.wav",
+   "sound": "punch_hit",
+   "clicks": [
+    0.022
+   ]
+  }
+ ],
+ "sounds": [
+  {
+   "id": "step",
+   "category": "impact",
+   "variants": 3,
+   "variant_loudness_spread_db": 5.965623373072049e-08,
+   "variants_against_first": [
+    {
+     "length_change_pct": 0.0,
+     "centroid_change_pct": -2.0821361634837388e-06,
+     "spectral_distance_db": 1.659367733599068e-05
+    },
+    {
+     "length_change_pct": 0.0,
+     "centroid_change_pct": -1.8498453879800536e-07,
+     "spectral_distance_db": 1.2462195999705434e-05
+    }
+   ],
+   "traits": {
+    "plr_db": 16.2896,
+    "crest_db": 14.6421,
+    "centroid_hz": 83.7712,
+    "flatness": 0.0001,
+    "small_speaker_db": -18.5758,
+    "active_s": 0.304,
+    "attack_ms": 24.0,
+    "decay20_ms": 167.0,
+    "peak_s": 0.028,
+    "bands": {
+     "sub": 0.4024,
+     "low": 0.5181,
+     "low_mid": 0.0706,
+     "mid": 0.0088,
+     "high_mid": 0.0001,
+     "high": 0.0
+    }
+   }
+  },
+  {
+   "id": "land",
+   "category": "impact",
+   "variants": 1,
+   "variant_loudness_spread_db": 0.0,
+   "variants_against_first": [],
+   "traits": {
+    "plr_db": 12.3867,
+    "crest_db": 15.931,
+    "centroid_hz": 237.8856,
+    "flatness": 0.0045,
+    "small_speaker_db": -9.1168,
+    "active_s": 2.536,
+    "attack_ms": 20.0,
+    "decay20_ms": 1491.0,
+    "peak_s": 0.021,
+    "bands": {
+     "sub": 0.2493,
+     "low": 0.4606,
+     "low_mid": 0.1898,
+     "mid": 0.0883,
+     "high_mid": 0.0109,
+     "high": 0.0012
+    }
+   }
+  },
+  {
+   "id": "land_metal",
+   "category": "impact",
+   "variants": 1,
+   "variant_loudness_spread_db": 0.0,
+   "variants_against_first": [],
+   "traits": {
+    "plr_db": 13.7788,
+    "crest_db": 15.3045,
+    "centroid_hz": 262.9168,
+    "flatness": 0.002,
+    "small_speaker_db": -11.001,
+    "active_s": 1.182,
+    "attack_ms": 852.0,
+    "decay20_ms": 295.0,
+    "peak_s": 0.862,
+    "bands": {
+     "sub": 0.4529,
+     "low": 0.3692,
+     "low_mid": 0.105,
+     "mid": 0.0363,
+     "high_mid": 0.0302,
+     "high": 0.0066
+    }
+   }
+  },
+  {
+   "id": "servo",
+   "category": "impact",
+   "variants": 1,
+   "variant_loudness_spread_db": 0.0,
+   "variants_against_first": [],
+   "traits": {
+    "plr_db": 12.9336,
+    "crest_db": 19.2941,
+    "centroid_hz": 5346.1392,
+    "flatness": 0.0879,
+    "small_speaker_db": -0.0002,
+    "active_s": 0.757,
+    "attack_ms": 427.0,
+    "decay20_ms": 323.0,
+    "peak_s": 0.467,
+    "bands": {
+     "sub": 0.0,
+     "low": 0.0,
+     "low_mid": 0.0,
+     "mid": 0.0333,
+     "high_mid": 0.4111,
+     "high": 0.5555
+    }
+   }
+  },
+  {
+   "id": "grab",
+   "category": "impact",
+   "variants": 1,
+   "variant_loudness_spread_db": 0.0,
+   "variants_against_first": [],
+   "traits": {
+    "plr_db": 14.3479,
+    "crest_db": 16.5297,
+    "centroid_hz": 843.1634,
+    "flatness": 0.0322,
+    "small_speaker_db": -5.5861,
+    "active_s": 0.751,
+    "attack_ms": 336.0,
+    "decay20_ms": 202.0,
+    "peak_s": 0.346,
+    "bands": {
+     "sub": 0.3591,
+     "low": 0.2471,
+     "low_mid": 0.1313,
+     "mid": 0.1054,
+     "high_mid": 0.1173,
+     "high": 0.0398
+    }
+   }
+  },
+  {
+   "id": "hatch_open",
+   "category": "impact",
+   "variants": 1,
+   "variant_loudness_spread_db": 0.0,
+   "variants_against_first": [],
+   "traits": {
+    "plr_db": 12.3059,
+    "crest_db": 19.3225,
+    "centroid_hz": 6666.1194,
+    "flatness": 0.2892,
+    "small_speaker_db": -0.1679,
+    "active_s": 1.36,
+    "attack_ms": 62.0,
+    "decay20_ms": 1081.0,
+    "peak_s": 0.103,
+    "bands": {
+     "sub": 0.0052,
+     "low": 0.0177,
+     "low_mid": 0.0158,
+     "mid": 0.0249,
+     "high_mid": 0.2674,
+     "high": 0.669
+    }
+   }
+  },
+  {
+   "id": "hatch_close",
+   "category": "impact",
+   "variants": 1,
+   "variant_loudness_spread_db": 0.0,
+   "variants_against_first": [],
+   "traits": {
+    "plr_db": 13.3359,
+    "crest_db": 15.3822,
+    "centroid_hz": 332.8374,
+    "flatness": 0.0281,
+    "small_speaker_db": -10.1675,
+    "active_s": 1.142,
+    "attack_ms": 778.0,
+    "decay20_ms": 326.0,
+    "peak_s": 0.906,
+    "bands": {
+     "sub": 0.4244,
+     "low": 0.3559,
+     "low_mid": 0.1314,
+     "mid": 0.0429,
+     "high_mid": 0.0326,
+     "high": 0.0128
+    }
+   }
+  },
+  {
+   "id": "boot",
+   "category": "impact",
+   "variants": 1,
+   "variant_loudness_spread_db": 0.0,
+   "variants_against_first": [],
+   "traits": {
+    "plr_db": 12.6699,
+    "crest_db": 18.8494,
+    "centroid_hz": 601.5911,
+    "flatness": 0.0107,
+    "small_speaker_db": -5.2341,
+    "active_s": 2.392,
+    "attack_ms": 1676.0,
+    "decay20_ms": 567.0,
+    "peak_s": 1.903,
+    "bands": {
+     "sub": 0.0372,
+     "low": 0.2583,
+     "low_mid": 0.4369,
+     "mid": 0.1806,
+     "high_mid": 0.0775,
+     "high": 0.0095
+    }
+   }
+  },
+  {
+   "id": "thruster",
+   "category": "impact",
+   "variants": 1,
+   "variant_loudness_spread_db": 0.0,
+   "variants_against_first": [],
+   "traits": {
+    "plr_db": 13.8081,
+    "crest_db": 12.5704,
+    "centroid_hz": 141.3286,
+    "flatness": 0.0009,
+    "small_speaker_db": -12.0838,
+    "active_s": 2.161,
+    "attack_ms": 639.0,
+    "decay20_ms": 1516.0,
+    "peak_s": 0.664,
+    "bands": {
+     "sub": 0.4891,
+     "low": 0.3075,
+     "low_mid": 0.1592,
+     "mid": 0.0367,
+     "high_mid": 0.005,
+     "high": 0.0027
+    }
+   }
+  },
+  {
+   "id": "punch_swing",
+   "category": "impact",
+   "variants": 1,
+   "variant_loudness_spread_db": 0.0,
+   "variants_against_first": [],
+   "traits": {
+    "plr_db": 12.867,
+    "crest_db": 16.6552,
+    "centroid_hz": 921.2177,
+    "flatness": 0.0064,
+    "small_speaker_db": -5.1919,
+    "active_s": 0.536,
+    "attack_ms": 358.0,
+    "decay20_ms": 160.0,
+    "peak_s": 0.361,
+    "bands": {
+     "sub": 0.0021,
+     "low": 0.0249,
+     "low_mid": 0.7486,
+     "mid": 0.1107,
+     "high_mid": 0.0374,
+     "high": 0.0763
+    }
+   }
+  },
+  {
+   "id": "punch_hit",
+   "category": "impact",
+   "variants": 3,
+   "variant_loudness_spread_db": 5.352318410700718e-08,
+   "variants_against_first": [
+    {
+     "length_change_pct": 0.0,
+     "centroid_change_pct": 2.489979555875266e-07,
+     "spectral_distance_db": 6.141285839463122e-07
+    },
+    {
+     "length_change_pct": 0.0,
+     "centroid_change_pct": 4.6823856569844224e-06,
+     "spectral_distance_db": 1.4729196950598449e-06
+    }
+   ],
+   "traits": {
+    "plr_db": 12.6125,
+    "crest_db": 13.3767,
+    "centroid_hz": 160.8869,
+    "flatness": 0.0172,
+    "small_speaker_db": -13.1191,
+    "active_s": 0.782,
+    "attack_ms": 65.0,
+    "decay20_ms": 695.0,
+    "peak_s": 0.067,
+    "bands": {
+     "sub": 0.388,
+     "low": 0.4731,
+     "low_mid": 0.1152,
+     "mid": 0.0126,
+     "high_mid": 0.0076,
+     "high": 0.0035
+    }
+   }
+  }
+ ],
+ "flags": [
+  {
+   "kind": "click",
+   "sound": "land",
+   "file": "master/land_01.wav",
+   "message": "isolated click at 0.084 s: a spike above 3 kHz that falls back within milliseconds, far above what surrounds it (a cut into a waveform, a reversed transient ending abruptly, a recording's crackle); intended?"
+  },
+  {
+   "kind": "click",
+   "sound": "punch_hit",
+   "file": "master/punch_hit_01.wav",
+   "message": "isolated click at 0.022 s (where layer 4 (fsd50k-dev/149966), layer 5 (fsd50k-dev/348937) peaks): a spike above 3 kHz that falls back within milliseconds, far above what surrounds it (a cut into a waveform, a reversed transient ending abruptly, a recording's crackle); intended?"
+  },
+  {
+   "kind": "click",
+   "sound": "punch_hit",
+   "file": "master/punch_hit_02.wav",
+   "message": "isolated click at 0.022 s (where layer 4 (fsd50k-dev/149966), layer 5 (fsd50k-dev/348937) peaks): a spike above 3 kHz that falls back within milliseconds, far above what surrounds it (a cut into a waveform, a reversed transient ending abruptly, a recording's crackle); intended?"
+  },
+  {
+   "kind": "click",
+   "sound": "punch_hit",
+   "file": "master/punch_hit_03.wav",
+   "message": "isolated click at 0.022 s (where layer 4 (fsd50k-dev/149966), layer 5 (fsd50k-dev/348937) peaks): a spike above 3 kHz that falls back within milliseconds, far above what surrounds it (a cut into a waveform, a reversed transient ending abruptly, a recording's crackle); intended?"
+  }
+ ],
+ "notes": []
+}

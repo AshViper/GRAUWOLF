@@ -1,0 +1,18 @@
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/summon grauwolf:k7_grauwolf 0 -60 8 {Rotation:[180f,0f],Tags:["g"]}
+/tp @s 0 -60 2 0 0
+wait 90
+/ride @s mount @e[tag=g,limit=1]
+wait 40
+shot standby
+wait 12
+shot opening
+wait 70
+shot hud
+/summon iron_golem 0 -54.4 -3 {NoAI:1b,NoGravity:1b}
+wait 20
+wait 5
+shot target

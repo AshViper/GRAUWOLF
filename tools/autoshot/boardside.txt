@@ -1,0 +1,19 @@
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/summon grauwolf:k7_grauwolf 0 -60 8 {Rotation:[180f,0f],Tags:["g"]}
+/tp @s -9 -60 6 -100 -8
+wait 90
+/ride @s mount @e[tag=g,limit=1]
+camera back
+wait 9
+shot reach
+wait 9
+shot lift
+wait 9
+shot seat
+camera first
+camera first
+wait 75
+shot ready

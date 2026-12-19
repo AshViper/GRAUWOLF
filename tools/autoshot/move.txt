@@ -1,0 +1,26 @@
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/tp @s 0 -60 0 0 0
+/summon grauwolf:k7_grauwolf 0 -60 8 {Rotation:[0f,0f],Tags:["g"]}
+/fill -6 -60 60 -4 -52 60 minecraft:stone_bricks
+wait 70
+/ride @s mount @e[tag=g,limit=1]
+wait 100
+shot still
+down key.forward
+wait 24
+shot walk_a
+wait 7
+shot walk_b
+down key.sprint
+wait 25
+shot dash
+up key.sprint
+up key.forward
+wait 30
+shot stopped
+camera back
+wait 5
+shot third

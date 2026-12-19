@@ -1,0 +1,25 @@
+/gamerule doMobSpawning false
+/gamerule doDaylightCycle false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/kill @e[type=grauwolf:k7_grauwolf]
+/summon grauwolf:k7_grauwolf 0 -60 11 {Rotation:[180f,0f],NoAI:1b}
+/tp @s 0 -60 0 0 -18
+wait 60
+shot front
+/kill @e[type=grauwolf:k7_grauwolf]
+/summon grauwolf:k7_grauwolf 0 -60 11 {Rotation:[90f,0f],NoAI:1b}
+/tp @s 0 -60 0 0 -18
+wait 60
+shot left
+/kill @e[type=grauwolf:k7_grauwolf]
+/summon grauwolf:k7_grauwolf 0 -60 11 {Rotation:[270f,0f],NoAI:1b}
+/tp @s 0 -60 0 0 -18
+wait 60
+shot right
+/kill @e[type=grauwolf:k7_grauwolf]
+/summon grauwolf:k7_grauwolf 0 -60 11 {Rotation:[0f,0f],NoAI:1b}
+/tp @s 0 -60 0 0 -18
+wait 60
+shot back

@@ -1,0 +1,46 @@
+/gamerule doMobSpawning false
+/gamerule doDaylightCycle false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/summon grauwolf:k7_grauwolf 0 -60 12 {Rotation:[0f,0f],Tags:["g"]}
+/tp @s 0 -60 -2 0 -10
+wait 20
+shot crouching
+wait 60
+shot empty
+/ride @s mount @e[tag=g,limit=1]
+wait 5
+shot cockpit_low
+wait 70
+shot cockpit
+shot cockpit2
+camera back
+wait 10
+down key.forward
+wait 30
+shot walk
+wait 7
+shot walk2
+down key.sprint
+wait 30
+shot dash
+up key.sprint
+up key.forward
+wait 30
+down key.jump
+wait 5
+up key.jump
+shot windup
+wait 8
+shot air
+wait 14
+shot land
+wait 40
+camera first
+key key.sneak 5
+wait 10
+camera first
+/tp @s ~ ~ ~12 180 5
+wait 60
+shot dismounted

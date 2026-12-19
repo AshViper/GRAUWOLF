@@ -1,0 +1,29 @@
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/tp @s 0 -60 0 0 0
+/summon grauwolf:k7_grauwolf 0 -60 8 {Rotation:[0f,0f],Tags:["g"]}
+/summon minecraft:husk 0 -60 22 {NoAI:1b}
+/summon minecraft:iron_golem 3 -60 20 {NoAI:1b}
+/fill -6 -60 30 -4 -52 30 minecraft:stone_bricks
+/fill 4 -60 24 9 -60 30 minecraft:water
+wait 70
+/ride @s mount @e[tag=g,limit=1]
+wait 90
+shot front
+/ride @s dismount
+/tp @s ~ ~ ~ 0 35
+/ride @s mount @e[tag=g,limit=1]
+wait 80
+shot down
+/ride @s dismount
+/tp @s ~ ~ ~ 70 5
+/ride @s mount @e[tag=g,limit=1]
+wait 70
+shot side
+/ride @s dismount
+/tp @s ~ ~ ~ 0 -50
+/ride @s mount @e[tag=g,limit=1]
+wait 90
+shot up

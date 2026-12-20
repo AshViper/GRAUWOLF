@@ -1,0 +1,30 @@
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/tp @s 0 -60 -6 0 -18
+wait 40
+/summon grauwolf:k7_grauwolf 0 -60 14
+wait 160
+/ride @s mount @e[type=grauwolf:k7_grauwolf,limit=1]
+wait 130
+/gamemode survival
+camera back
+wait 10
+/kill @e[type=grauwolf:k7_grauwolf]
+wait 7
+shot 01_launch
+/data get entity @s Pos
+wait 8
+shot 02_rising
+/data get entity @s Pos
+camera first
+/tp @s ~ ~ ~ 0 35
+wait 8
+shot 03_look_down
+wait 40
+shot 04_descending
+wait 80
+shot 05_landed
+/data get entity @s Health
+/data get entity @s Pos

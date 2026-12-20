@@ -1,0 +1,67 @@
+# 水泳: 深い水槽で立ち泳ぎ・前進・浮上・潜水・浅瀬の歩き
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/fill -10 -60 -6 10 -48 50 minecraft:glass outline
+/fill -9 -59 -5 9 -48 49 minecraft:water
+/fill -9 -47 -5 9 -47 49 minecraft:air
+/tp @s 0 -47 0 0 0
+/summon grauwolf:k7_grauwolf 0 -59 0 {Rotation:[0f,0f],Tags:["g"]}
+wait 70
+/ride @s mount @e[tag=g,limit=1]
+wait 140
+/effect give @s minecraft:night_vision infinite 0 true
+camera back
+look 90 10
+wait 30
+shot idle_side1
+wait 15
+shot idle_side2
+/data get entity @e[tag=g,limit=1] Pos
+down key.jump
+wait 80
+shot surface
+/data get entity @e[tag=g,limit=1] Pos
+up key.jump
+look 0 10
+down key.forward
+wait 25
+look 90 5
+wait 5
+shot swim1
+wait 8
+shot swim2
+wait 8
+shot swim3
+/data get entity @e[tag=g,limit=1] Pos
+up key.forward
+wait 10
+camera first
+look 0 10
+down key.forward
+wait 10
+shot cockpit
+up key.forward
+down key.sneak
+wait 40
+up key.sneak
+/data get entity @e[tag=g,limit=1] Pos
+/data get entity @e[tag=g,limit=1] Health
+/data get entity @s Air
+/ride @s dismount
+wait 5
+/kill @e[tag=g]
+/fill 30 -60 -4 40 -60 30 minecraft:water
+/tp @s 35 -55 0 0 0
+/summon grauwolf:k7_grauwolf 35 -60 0 {Rotation:[0f,0f],Tags:["g"]}
+wait 70
+/ride @s mount @e[tag=g,limit=1]
+wait 140
+camera back
+look 0 15
+down key.forward
+wait 40
+shot shallow
+up key.forward
+/data get entity @e[tag=g,limit=1] Pos

@@ -1,0 +1,41 @@
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/summon grauwolf:k7_grauwolf 0 -60 0 {Rotation:[0f,0f],Tags:["g"]}
+wait 120
+/item replace entity @e[tag=g] weapon.mainhand with lrtactical:melee[minecraft:custom_data={MeleeWeaponId:"lrtactical:hardened_katana"}]
+/ride @s mount @e[tag=g,limit=1]
+wait 150
+camera front
+look 0 0
+wait 10
+shot hold
+key key.attack
+wait 3
+shot s1_a
+wait 6
+shot s1_b
+wait 5
+shot s1_c
+key key.attack
+wait 3
+shot s2_a
+wait 6
+shot s2_b
+wait 5
+shot s2_c
+key key.attack
+wait 3
+shot s3_a
+wait 6
+shot s3_b
+wait 5
+shot s3_c
+wait 60
+/item replace entity @e[tag=g] weapon.mainhand with lrtactical:melee[minecraft:custom_data={MeleeWeaponId:"lrtactical:fire_axe"}]
+wait 20
+shot axe
+camera first
+wait 10
+shot axe_first

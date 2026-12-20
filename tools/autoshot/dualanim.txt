@@ -1,0 +1,31 @@
+# 拳銃二丁の TaCZ アニメ: 撃った直後とリロード中（コックピット視点）
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/summon grauwolf:k7_grauwolf 0 -60 0 {Rotation:[0f,0f],Tags:["g"]}
+wait 130
+/item replace entity @e[tag=g] weapon.mainhand with tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:glock_17",GunFireMode:"SEMI",GunCurrentAmmoCount:8,HasBulletInBarrel:1b}]
+/item replace entity @e[tag=g] weapon.offhand with tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:glock_17",GunFireMode:"SEMI",GunCurrentAmmoCount:8,HasBulletInBarrel:1b}]
+/ride @s mount @e[tag=g,limit=1]
+wait 200
+shot a_rest
+key key.attack 1
+shot b_right
+wait 20
+key key.attack 1
+shot c_left
+wait 20
+key key.grauwolf.reload
+wait 3
+shot r1
+wait 3
+shot r2
+wait 3
+shot r3
+wait 3
+shot r4
+wait 3
+shot r5
+wait 3
+shot r6

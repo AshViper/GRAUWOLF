@@ -1,0 +1,86 @@
+/gamerule doMobSpawning false
+/time set midnight
+/weather clear
+/kill @e[type=!player]
+/effect give @s night_vision infinite 0 true
+/tp @s 0 -60 0 0 0
+/summon grauwolf:k7_grauwolf 0 -60 8 {Rotation:[0f,0f],Tags:["g"]}
+wait 70
+/ride @s mount @e[tag=g,limit=1]
+wait 220
+camera first
+/item replace entity @e[tag=g] weapon.mainhand with tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:ak47",GunFireMode:"SEMI",GunCurrentAmmoCount:30,HasBulletInBarrel:1b}]
+look 0 10
+wait 60
+key key.attack 3
+wait 60
+camera first
+wait 10
+down key.attack
+wait 12
+shot ak47_stand_first
+up key.attack
+wait 90
+camera front
+wait 10
+down key.attack
+wait 12
+shot ak47_stand_front
+up key.attack
+wait 90
+down key.sneak
+wait 30
+camera first
+wait 10
+down key.attack
+wait 12
+shot ak47_sneak_first
+up key.attack
+wait 90
+camera front
+wait 10
+down key.attack
+wait 12
+shot ak47_sneak_front
+up key.attack
+wait 90
+up key.sneak
+wait 30
+camera first
+/item replace entity @e[tag=g] weapon.mainhand with tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:minigun",GunFireMode:"SEMI",GunCurrentAmmoCount:30,HasBulletInBarrel:1b}]
+look 0 10
+wait 60
+key key.attack 3
+wait 60
+camera first
+wait 10
+down key.attack
+wait 12
+shot minigun_stand_first
+up key.attack
+wait 90
+camera front
+wait 10
+down key.attack
+wait 12
+shot minigun_stand_front
+up key.attack
+wait 90
+down key.sneak
+wait 30
+camera first
+wait 10
+down key.attack
+wait 12
+shot minigun_sneak_first
+up key.attack
+wait 90
+camera front
+wait 10
+down key.attack
+wait 12
+shot minigun_sneak_front
+up key.attack
+wait 90
+up key.sneak
+wait 30

@@ -1,0 +1,26 @@
+/gamerule doMobSpawning false
+/time set noon
+/kill @e[type=!player]
+/summon grauwolf:k7_grauwolf 0 -60 0 {Rotation:[0f,0f],Tags:["g"]}
+wait 120
+/item replace entity @e[tag=g] weapon.mainhand with lrtactical:flash_shield
+/ride @s mount @e[tag=g,limit=1]
+wait 150
+camera front
+look 0 0
+wait 10
+/data get entity @e[tag=g,limit=1] Health
+/damage @e[tag=g,limit=1] 60 minecraft:mob_attack at 0 -58 6
+/data get entity @e[tag=g,limit=1] Health
+wait 30
+down key.use
+wait 10
+/damage @e[tag=g,limit=1] 60 minecraft:mob_attack at 0 -58 6
+/data get entity @e[tag=g,limit=1] Health
+wait 30
+/damage @e[tag=g,limit=1] 60 minecraft:mob_attack at 0 -58 -6
+/data get entity @e[tag=g,limit=1] Health
+up key.use
+wait 30
+/damage @e[tag=g,limit=1] 60 minecraft:mob_attack at 0 -58 6
+/data get entity @e[tag=g,limit=1] Health

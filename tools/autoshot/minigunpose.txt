@@ -1,0 +1,47 @@
+# 二丁持ちミニガンの持ち方。f=正面 sl/sr=左右 d=斜め上
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/tp @s 0 -60 0 0 0
+/summon grauwolf:k7_grauwolf 0 -60 0 {Rotation:[0f,0f],Tags:["g"]}
+wait 120
+/item replace entity @e[tag=g] weapon.mainhand with tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:minigun",GunFireMode:"AUTO",GunCurrentAmmoCount:100,HasBulletInBarrel:1b}]
+/item replace entity @e[tag=g] weapon.offhand with tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:minigun",GunFireMode:"AUTO",GunCurrentAmmoCount:100,HasBulletInBarrel:1b}]
+/ride @s mount @e[tag=g,limit=1]
+wait 150
+hud off
+camera front
+look 0 0
+wait 30
+shot hold_f
+key key.grauwolf.operate
+wait 4
+look 100 0
+wait 8
+shot hold_sl
+look -100 0
+wait 8
+shot hold_sr
+look 0 -70
+wait 8
+shot hold_top
+look 45 -25
+wait 8
+shot hold_d
+camera back
+look 45 25
+wait 8
+shot hold_back
+look 0 0
+wait 4
+key key.grauwolf.operate
+wait 10
+camera front
+look 0 -25
+wait 20
+shot up_f
+camera first
+look 0 0
+wait 20
+shot cockpit

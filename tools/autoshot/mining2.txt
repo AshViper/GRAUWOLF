@@ -1,0 +1,24 @@
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/summon grauwolf:k7_grauwolf 0 -60 0 {Rotation:[0f,0f],Tags:["g"]}
+wait 130
+/item replace entity @e[tag=g] weapon.mainhand with minecraft:diamond_pickaxe
+/fill -6 -60 3 6 -49 12 stone
+/tp @s 0 -60 -6 0 0
+wait 10
+/ride @s mount @e[tag=g,limit=1]
+wait 200
+shot m0
+/gamemode survival
+wait 200
+camera front
+wait 20
+shot p0
+camera first
+key key.attack 1
+wait 30
+/execute if entity @s[nbt={Inventory:[{id:"minecraft:cobblestone"}]}] run say OK_got_cobble
+/data get entity @s Inventory
+/data get entity @e[tag=g,limit=1] HandItems[0]

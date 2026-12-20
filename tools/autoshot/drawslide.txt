@@ -1,0 +1,40 @@
+# 拳銃二丁: 取り出し、弾切れのスライド、しまう
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/summon grauwolf:k7_grauwolf 0 -60 0 {Rotation:[0f,0f],Tags:["g"]}
+wait 130
+/item replace entity @e[tag=g] weapon.mainhand with tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:glock_17",GunFireMode:"SEMI",GunCurrentAmmoCount:0,HasBulletInBarrel:1b}]
+/item replace entity @e[tag=g] weapon.offhand with tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:glock_17",GunFireMode:"SEMI",GunCurrentAmmoCount:0,HasBulletInBarrel:1b}]
+/ride @s mount @e[tag=g,limit=1]
+wait 101
+wait 6
+shot draw1
+wait 6
+shot draw2
+wait 6
+shot draw3
+wait 60
+shot rest
+key key.attack 1
+wait 20
+key key.attack 1
+wait 20
+shot empty
+camera front
+wait 20
+shot p0
+key key.grauwolf.dismount
+wait 6
+shot p1
+wait 6
+shot p2
+wait 6
+shot p3
+wait 6
+shot p4
+wait 6
+shot p5
+wait 6
+shot p6

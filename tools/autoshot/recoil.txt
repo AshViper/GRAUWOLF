@@ -1,0 +1,30 @@
+# 反動: 撃った直後は銃口と腕が跳ねる（rest と kick を見比べる）
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/summon grauwolf:k7_grauwolf 0 -60 0 {Rotation:[0f,0f],Tags:["g"]}
+wait 130
+/item replace entity @e[tag=g] weapon.mainhand with tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:glock_17",GunFireMode:"SEMI",GunCurrentAmmoCount:17,HasBulletInBarrel:1b}]
+/item replace entity @e[tag=g] weapon.offhand with tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:glock_17",GunFireMode:"SEMI",GunCurrentAmmoCount:17,HasBulletInBarrel:1b}]
+/ride @s mount @e[tag=g,limit=1]
+wait 200
+shot rest
+key key.attack 1
+wait 1
+shot kick_right
+wait 20
+key key.attack 1
+wait 1
+shot kick_left
+camera back
+look 0 0
+wait 10
+down key.grauwolf.operate
+wait 3
+look 80 0
+wait 40
+shot side_rest
+key key.attack 1
+wait 1
+shot side_kick

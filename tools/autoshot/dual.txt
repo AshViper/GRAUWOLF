@@ -1,0 +1,62 @@
+# 二丁持ち: 右クリックで左手へ → 射撃・照準・リロード・バースト（run/autoshot/mods に TaCZ が必要）
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/summon grauwolf:k7_grauwolf 0 -60 0 {Rotation:[0f,0f],Tags:["g"]}
+wait 130
+/item replace entity @e[tag=g] weapon.mainhand with tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:uzi",GunFireMode:"AUTO",GunCurrentAmmoCount:30,HasBulletInBarrel:1b}]
+/item replace entity @p weapon.mainhand with tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:glock_17",GunFireMode:"SEMI",GunCurrentAmmoCount:17,HasBulletInBarrel:1b}]
+/tp @s 0 -60 4 180 -20
+wait 40
+key key.use
+wait 20
+/data get entity @e[tag=g,limit=1] HandItems
+/ride @s mount @e[tag=g,limit=1]
+wait 200
+camera back
+look 0 5
+wait 30
+shot dual_back
+camera front
+wait 20
+shot dual_front
+camera first
+look 0 0
+wait 20
+shot dual_cockpit
+down key.attack
+wait 3
+shot fire_first
+wait 12
+up key.attack
+wait 10
+/data get entity @e[tag=g,limit=1] HandItems
+camera back
+down key.attack
+wait 6
+shot fire_back
+up key.attack
+camera first
+down key.use
+wait 30
+shot aim
+up key.use
+wait 10
+key key.grauwolf.reload
+wait 20
+camera front
+shot reload_front
+camera first
+shot reload_hud
+wait 120
+/data get entity @e[tag=g,limit=1] HandItems
+/item replace entity @e[tag=g] weapon.offhand with tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:b93r",GunFireMode:"BURST",GunCurrentAmmoCount:20,HasBulletInBarrel:1b}]
+wait 40
+key key.attack
+wait 30
+/data get entity @e[tag=g,limit=1] HandItems
+camera back
+look 0 -30
+wait 30
+shot aim_up

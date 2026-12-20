@@ -2,7 +2,7 @@
   "required": true,
   "package": "com.grauwolf.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["AmmoCheckMixin"],
-  "client": ["EntityRenderDispatcherMixin"],
+  "mixins": ["AmmoCheckMixin", "BurstMixin"],
+  "client": ["EntityRenderDispatcherMixin", "MuzzleMixin", "HighPolyMixin", "StaticGunMixin", "GunPoseMixin", "ScopeThermalMixin"],
   "injectors": { "defaultRequire": 1 }
 }

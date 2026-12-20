@@ -1,0 +1,33 @@
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/tp @s 0 -60 -6 0 -18
+wait 40
+/summon grauwolf:k7_grauwolf 0 -60 14
+wait 160
+/ride @s mount @e[type=grauwolf:k7_grauwolf,limit=1]
+wait 130
+camera back
+wait 20
+shot 01_piloted
+/kill @e[type=grauwolf:k7_grauwolf]
+camera first
+/tp @s -7 -60 10 -62 -2
+wait 4
+shot 02_hit
+wait 8
+shot 03_stagger
+wait 12
+shot 04_falling
+wait 8
+shot 05_slump
+/time set midnight
+wait 3
+shot 05b_embers
+/time set noon
+wait 25
+shot 06_wreck
+wait 65
+shot 07_gone
+/execute unless entity @e[type=grauwolf:k7_grauwolf] run say OK removed

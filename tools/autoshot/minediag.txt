@@ -1,0 +1,29 @@
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/fill -12 -60 -10 12 -45 22 stone
+/summon grauwolf:k7_grauwolf 0 -44 -4 {Rotation:[0f,0f],Tags:["g"]}
+wait 130
+/item replace entity @e[tag=g] weapon.mainhand with minecraft:diamond_pickaxe
+/tp @s 0 -44 -9 -35 0
+wait 10
+/ride @s mount @e[tag=g,limit=1]
+wait 200
+look -35 30
+wait 10
+shot a
+down key.attack
+wait 60
+shot b
+down key.forward
+wait 120
+up key.attack
+up key.forward
+wait 20
+shot c
+/data get entity @e[tag=g,limit=1] Pos
+camera back
+look -35 25
+wait 20
+shot d

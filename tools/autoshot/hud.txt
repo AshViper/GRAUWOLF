@@ -1,0 +1,10 @@
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/summon grauwolf:k7_grauwolf 0 -60 0 {Rotation:[0f,0f],Tags:["g"]}
+wait 130
+/item replace entity @e[tag=g] weapon.mainhand with tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:springfield1873",GunFireMode:"SEMI",GunCurrentAmmoCount:1,HasBulletInBarrel:1b}]
+/ride @s mount @e[tag=g,limit=1]
+wait 200
+shot hud

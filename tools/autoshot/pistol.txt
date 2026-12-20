@@ -1,0 +1,34 @@
+# 拳銃の持ち方（片手 1 丁と二丁）を操縦席と横から撮る
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/summon grauwolf:k7_grauwolf 0 -60 0 {Rotation:[0f,0f],Tags:["g"]}
+wait 130
+/item replace entity @e[tag=g] weapon.mainhand with tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:deagle",GunFireMode:"SEMI",GunCurrentAmmoCount:7,HasBulletInBarrel:1b}]
+/ride @s mount @e[tag=g,limit=1]
+wait 200
+camera first
+look 0 0
+wait 30
+shot cockpit
+look 0 -25
+wait 30
+shot cockpit_up
+look 0 0
+camera front
+wait 20
+down key.grauwolf.operate
+wait 3
+look 80 0
+wait 40
+shot side_r
+look 30 20
+wait 40
+shot quarter
+up key.grauwolf.operate
+camera first
+look 0 0
+/item replace entity @e[tag=g] weapon.offhand with tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:deagle",GunFireMode:"SEMI",GunCurrentAmmoCount:7,HasBulletInBarrel:1b}]
+wait 100
+shot dual_cockpit

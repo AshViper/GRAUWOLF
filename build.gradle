@@ -28,6 +28,12 @@ neoForge {
             client()
             gameDirectory = file('run/autoshot')
         }
+        data {
+            data()
+            programArguments.addAll '--mod', 'grauwolf', '--all',
+                    '--output', file('src/generated/resources').absolutePath,
+                    '--existing', file('src/main/resources').absolutePath
+        }
         server {
             server()
             programArgument '--nogui'
@@ -37,6 +43,8 @@ neoForge {
         grauwolf { sourceSet sourceSets.main }
     }
 }
+
+sourceSets.main.resources.srcDir 'src/generated/resources'
 
 dependencies {
     implementation "software.bernie.geckolib:geckolib-neoforge-1.21.1:${geckolib_version}"

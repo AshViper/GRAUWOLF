@@ -1,0 +1,73 @@
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+hud off
+/setblock 6 -60 0 minecraft:crafter[orientation=up_north]{Items:[{Slot:0b,id:"minecraft:iron_ingot",count:1},{Slot:1b,id:"minecraft:coal",count:1},{Slot:2b,id:"minecraft:coal",count:1},{Slot:3b,id:"minecraft:redstone",count:1}]}
+/setblock 7 -60 0 minecraft:redstone_block
+/setblock -6 -60 0 minecraft:crafter[orientation=up_north]{Items:[{Slot:0b,id:"minecraft:iron_ingot",count:1},{Slot:1b,id:"minecraft:iron_ingot",count:1},{Slot:2b,id:"minecraft:iron_ingot",count:1},{Slot:3b,id:"minecraft:redstone",count:1}]}
+/setblock -7 -60 0 minecraft:redstone_block
+wait 40
+/execute if entity @e[type=item,nbt={Item:{id:"grauwolf:fuel_cell"}}] run say CRAFT_FUEL_OK
+/execute if entity @e[type=item,nbt={Item:{id:"grauwolf:repair_kit"}}] run say CRAFT_KIT_OK
+/kill @e[type=item]
+/summon grauwolf:k7_grauwolf 0 -60 6 {Rotation:[180f,0f],Tags:["g"],Fuel:100,Health:50f}
+/tp @s 0 -60 2.5 0 -20
+/gamemode survival
+wait 200
+/say BEFORE
+/data get entity @e[tag=g,limit=1] Fuel
+/data get entity @e[tag=g,limit=1] Health
+/item replace entity @s weapon.mainhand with grauwolf:fuel_cell 4
+wait 10
+key key.use
+wait 15
+/say AFTER_1CELL
+/data get entity @e[tag=g,limit=1] Fuel
+key key.use
+wait 15
+key key.use
+wait 15
+/say AFTER_FULL_expect_fuel12000_cells2
+/data get entity @e[tag=g,limit=1] Fuel
+/data get entity @s SelectedItem.count
+/item replace entity @s weapon.mainhand with grauwolf:repair_kit 2
+wait 10
+key key.use
+wait 15
+/say AFTER_KIT
+/data get entity @e[tag=g,limit=1] Health
+/data get entity @s SelectedItem.count
+/item replace entity @s weapon.mainhand with air
+hud on
+/ride @s mount @e[tag=g,limit=1]
+wait 200
+/tp @s ~ ~ ~ 0 0
+wait 20
+/say WALK_START
+/data get entity @e[tag=g,limit=1] Fuel
+/data get entity @e[tag=g,limit=1] Pos
+down key.forward
+wait 60
+up key.forward
+wait 30
+/say WALK_END
+/data get entity @e[tag=g,limit=1] Fuel
+/data get entity @e[tag=g,limit=1] Pos
+shot hud_fuel
+/tp @s ~ ~ ~ 0 35
+wait 20
+shot cockpit_down
+/data merge entity @e[tag=g,limit=1] {Fuel:0}
+wait 20
+/say EMPTY_START
+/data get entity @e[tag=g,limit=1] Pos
+down key.forward
+wait 60
+up key.forward
+wait 20
+/say EMPTY_END_expect_same_pos
+/data get entity @e[tag=g,limit=1] Pos
+/tp @s ~ ~ ~ 0 0
+wait 20
+shot hud_empty

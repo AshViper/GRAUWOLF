@@ -1,0 +1,71 @@
+# 機体の銃の照準器を覗く
+/gamerule doMobSpawning false
+/time set midnight
+/weather clear
+/kill @e[type=!player]
+/summon grauwolf:k7_grauwolf 0 -60 0 {Rotation:[0f,0f],Tags:["g"]}
+/summon minecraft:cow 0 -60 30 {NoAI:1b}
+/summon minecraft:zombie 3 -60 30 {NoAI:1b,ArmorItems:[{},{},{},{id:"minecraft:iron_helmet",count:1}]}
+wait 120
+/item replace entity @e[tag=g] weapon.mainhand with tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:m4a1",GunFireMode:"AUTO",GunCurrentAmmoCount:30,HasBulletInBarrel:1b,AttachmentSCOPE:{id:"tacz:attachment",count:1,components:{"minecraft:custom_data":{AttachmentId:"tacz:sight_t1"}}}}]
+/ride @s mount @e[tag=g,limit=1]
+wait 150
+camera first
+look 0 8
+/item replace entity @e[tag=g] weapon.mainhand with tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:m4a1",GunFireMode:"AUTO",GunCurrentAmmoCount:30,HasBulletInBarrel:1b,AttachmentSCOPE:{id:"tacz:attachment",count:1,components:{"minecraft:custom_data":{AttachmentId:"tacz:sight_t1"}}}}]
+wait 60
+shot dot_hip
+down key.use
+wait 30
+shot dot
+up key.use
+wait 20
+/item replace entity @e[tag=g] weapon.mainhand with tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:m4a1",GunFireMode:"AUTO",GunCurrentAmmoCount:30,HasBulletInBarrel:1b,AttachmentSCOPE:{id:"tacz:attachment",count:1,components:{"minecraft:custom_data":{AttachmentId:"tacz:sight_exp3"}}}}]
+wait 60
+shot holo_hip
+down key.use
+wait 30
+shot holo
+up key.use
+wait 20
+/item replace entity @e[tag=g] weapon.mainhand with tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:m4a1",GunFireMode:"AUTO",GunCurrentAmmoCount:30,HasBulletInBarrel:1b,AttachmentSCOPE:{id:"tacz:attachment",count:1,components:{"minecraft:custom_data":{AttachmentId:"tacz:scope_acog_ta31"}}}}]
+wait 60
+shot acog_hip
+down key.use
+wait 30
+shot acog
+up key.use
+wait 20
+/item replace entity @e[tag=g] weapon.mainhand with tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:m4a1",GunFireMode:"AUTO",GunCurrentAmmoCount:30,HasBulletInBarrel:1b,AttachmentSCOPE:{id:"tacz:attachment",count:1,components:{"minecraft:custom_data":{AttachmentId:"tacz:scope_vudu"}}}}]
+wait 60
+shot vudu_hip
+down key.use
+wait 30
+shot vudu
+key key.grauwolf.zoom
+wait 30
+shot vudu_zoom2
+up key.use
+wait 20
+/item replace entity @e[tag=g] weapon.mainhand with tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:m4a1",GunFireMode:"AUTO",GunCurrentAmmoCount:30,HasBulletInBarrel:1b,AttachmentSCOPE:{id:"tacz:attachment",count:1,components:{"minecraft:custom_data":{AttachmentId:"tacz:scope_reap_ir"}}}}]
+wait 60
+shot thermal_hip
+down key.use
+wait 30
+shot thermal
+up key.use
+wait 20
+/item replace entity @e[tag=g] weapon.mainhand with tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:m4a1",GunFireMode:"AUTO",GunCurrentAmmoCount:30,HasBulletInBarrel:1b,AttachmentSCOPE:{id:"tacz:attachment",count:1,components:{"minecraft:custom_data":{AttachmentId:"tacz:scope_xl50"}}}}]
+wait 60
+down key.use
+wait 30
+shot xl50
+up key.use
+wait 20
+/item replace entity @e[tag=g] weapon.mainhand with tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:m4a1",GunFireMode:"AUTO",GunCurrentAmmoCount:30,HasBulletInBarrel:1b,AttachmentSCOPE:{id:"tacz:attachment",count:1,components:{"minecraft:custom_data":{AttachmentId:"tacz:sight_infitac_fmp13"}}}}]
+wait 60
+down key.use
+wait 30
+shot fmp13
+up key.use
+wait 20

@@ -1,0 +1,20 @@
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+hud off
+/summon grauwolf:k7_grauwolf 0 -60 12 {Rotation:[180f,0f],NoAI:1b,Tags:["g"],Stickers:"chest=skull;shoulder_left=wolf_head;shoulder_right=ace_star;leg_left=unit_number;leg_right=k7_marking;back=grauwolf_text"}
+/summon minecraft:armor_stand 0 -60 12 {Tags:["r"],Invisible:1b}
+/ride @e[tag=r,limit=1] mount @e[tag=g,limit=1]
+/tp @s 0 -55 1 0 0
+wait 200
+shot manned_front
+/tp @s -8 -55 4 -45 0
+wait 20
+shot manned_left
+/tp @s 8 -55 4 45 0
+wait 20
+shot manned_right
+/tp @s 0 -55 26 180 5
+wait 20
+shot manned_back

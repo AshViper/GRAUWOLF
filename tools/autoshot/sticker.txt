@@ -1,0 +1,94 @@
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+hud off
+/fill -3 -60 -8 -1 -58 -8 air
+/setblock 6 -60 0 minecraft:crafter[orientation=up_north]{Items:[{Slot:0b,id:"minecraft:paper",count:1},{Slot:1b,id:"minecraft:slime_ball",count:1},{Slot:2b,id:"minecraft:light_gray_dye",count:1}]}
+/setblock 7 -60 0 minecraft:redstone_block
+wait 40
+/execute if entity @e[type=item,nbt={Item:{id:"grauwolf:sticker_skull"}}] run say CRAFT_OK
+/kill @e[type=item]
+/summon grauwolf:k7_grauwolf 0 -60 6 {Rotation:[180f,0f],NoAI:1b,Tags:["g"]}
+/tp @s 0 -60 2.5 0 -20
+/gamemode survival
+wait 70
+wait 120
+/item replace entity @s weapon.mainhand with grauwolf:sticker_skull
+wait 10
+key key.use
+wait 15
+/data get entity @e[tag=g,limit=1] Stickers
+/data get entity @s SelectedItem
+/item replace entity @s weapon.mainhand with grauwolf:sticker_wolf_head
+wait 10
+key key.use
+wait 15
+/data get entity @e[tag=g,limit=1] Stickers
+/data get entity @s SelectedItem
+/item replace entity @s weapon.mainhand with grauwolf:sticker_ace_star
+wait 10
+key key.use
+wait 15
+/data get entity @e[tag=g,limit=1] Stickers
+/data get entity @s SelectedItem
+/item replace entity @s weapon.mainhand with grauwolf:sticker_unit_number
+wait 10
+key key.use
+wait 15
+/data get entity @e[tag=g,limit=1] Stickers
+/data get entity @s SelectedItem
+/item replace entity @s weapon.mainhand with grauwolf:sticker_k7_marking
+wait 10
+key key.use
+wait 15
+/data get entity @e[tag=g,limit=1] Stickers
+/data get entity @s SelectedItem
+/item replace entity @s weapon.mainhand with grauwolf:sticker_warning
+wait 10
+key key.use
+wait 15
+/data get entity @e[tag=g,limit=1] Stickers
+/data get entity @s SelectedItem
+/item replace entity @s weapon.mainhand with grauwolf:sticker_lightning
+wait 10
+key key.use
+wait 15
+/data get entity @e[tag=g,limit=1] Stickers
+/data get entity @s SelectedItem
+wait 10
+shot attached_near
+/item replace entity @s weapon.mainhand with air
+/tp @s 0 -60 2.5 0 -26
+down key.sneak
+wait 10
+key key.use
+wait 15
+up key.sneak
+/data get entity @e[tag=g,limit=1] Stickers
+/data get entity @s Inventory
+/gamemode creative
+/kill @e[type=!player]
+/summon grauwolf:k7_grauwolf 0 -60 10 {Rotation:[180f,0f],NoAI:1b,Tags:["g"],Stickers:"chest=skull;shoulder_left=wolf_head;shoulder_right=ace_star;leg_left=unit_number;leg_right=k7_marking;back=grauwolf_text"}
+wait 70
+wait 120
+/data get entity @e[tag=g,limit=1] Stickers
+/tp @s 0 -57 0 0 0
+wait 30
+shot front
+/tp @s -4 -57 3 -30 0
+wait 30
+shot front_left
+/tp @s -10 -57 10 -90 0
+wait 30
+shot left
+/tp @s 10 -57 10 90 0
+wait 30
+shot right
+/tp @s 0 -57 20 180 0
+wait 30
+shot back
+/time set midnight
+/tp @s 0 -57 0 0 0
+wait 40
+shot night

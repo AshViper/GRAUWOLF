@@ -1,0 +1,29 @@
+# 二丁持ちは交互に撃つ: 単発はクリックごとに右→左、連射は弾が同じペースで減る
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/summon grauwolf:k7_grauwolf 0 -60 0 {Rotation:[0f,0f],Tags:["g"]}
+wait 130
+/item replace entity @e[tag=g] weapon.mainhand with tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:glock_17",GunFireMode:"SEMI",GunCurrentAmmoCount:10,HasBulletInBarrel:1b}]
+/item replace entity @e[tag=g] weapon.offhand with tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:glock_17",GunFireMode:"SEMI",GunCurrentAmmoCount:10,HasBulletInBarrel:1b}]
+/ride @s mount @e[tag=g,limit=1]
+wait 200
+key key.attack
+wait 20
+/data get entity @e[tag=g,limit=1] HandItems
+key key.attack
+wait 20
+/data get entity @e[tag=g,limit=1] HandItems
+key key.attack
+wait 20
+/data get entity @e[tag=g,limit=1] HandItems
+/item replace entity @e[tag=g] weapon.mainhand with tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:uzi",GunFireMode:"AUTO",GunCurrentAmmoCount:19,HasBulletInBarrel:1b}]
+/item replace entity @e[tag=g] weapon.offhand with tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:uzi",GunFireMode:"AUTO",GunCurrentAmmoCount:19,HasBulletInBarrel:1b}]
+wait 40
+key key.attack 40
+wait 20
+/data get entity @e[tag=g,limit=1] HandItems
+key key.attack 6
+wait 20
+/data get entity @e[tag=g,limit=1] HandItems

@@ -4,7 +4,8 @@ import json, math, sys, uuid
 import preview as P
 
 bb = P.load()
-if bb.get("animations") and "--force" not in sys.argv:
+ONLY = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None  # その曲だけ差し替える
+if bb.get("animations") and "--force" not in sys.argv and not ONLY:
     sys.exit("アニメが既にあります。作り直すなら --force")
 
 # 操作部（cockpit）は作者の構成どおり上ハッチと一緒に開く
@@ -332,6 +333,46 @@ punch_left = [(0, fist()), (0.2, fist(22, 2, l=(-25, 110, 0), r=(40, 80, 0))),
               (0.35, fist(-26, -9, l=(92, 4, 10), r=GUARD)), (0.5, fist(-24, -8, l=(88, 8, 10), r=GUARD)),
               (0.8, fist())]
 
+
+# 近接武器の 3 段: 右から薙ぐ → 左から薙ぐ → 振り下ろし。振りは胴の回転で作り、腕と手首の形はほぼ固定して剣を手の中で回さない
+def cut(twist=0, lean=0, r=(0, 0, 0), wrist=-42, roll=0):
+    # roll: 腕の軸回りのひねり。45 で刃の面が水平になる（回転は見た目が倍になる）
+    return {**fist(twist, lean, r=r, l=GUARD), "hand": {"rotation": [wrist, roll, 0]}}
+
+
+def swing(windup, hit, follow):
+    """振りかぶる(0.3) → タメる(0.36) → 一気に振る(0.45 = 命中, 0.5) → 振り抜きで止める(0.66) → 戻す"""
+    rest = {**fist(), "hand": {"rotation": [0, 0, 0]}}
+    return [(0, rest), (0.3, windup), (0.36, windup), (0.45, hit), (0.5, follow), (0.66, follow), (0.8, rest)]
+
+
+slash = swing(cut(-55, 4, r=(85, 15, 25), roll=45), cut(15, -10, r=(85, 5, 0), roll=45), cut(60, -10, r=(85, 5, -20), roll=45))
+slash_back = swing(cut(55, 4, r=(85, 15, -25), roll=45), cut(-15, -10, r=(85, 5, 0), roll=45), cut(-60, -10, r=(85, 5, 20), roll=45))
+stab = swing(cut(-10, 8, r=(170, 35, 0)), cut(10, -18, r=(80, 5, 0)), cut(14, -24, r=(45, 5, 0)))
+
+# 攻撃の踏み込み: 脚と腰だけ。立ち止まって攻撃した時に上半身の曲へ重ねる（移動中は歩きの脚のまま）
+def step(drop=0, sway=0, r=(0, 0), l=(0, 0)):
+    """r / l は足首のずれ (上, 後ろ)。前へ踏み出す足は後ろが負"""
+    pose = frame(drop=drop, sway=sway, feet=(r, l))
+    return {bone: pose[bone] for bone in (ROOT, *LEGS["R"], *LEGS["L"])}
+
+
+def lunge(front, far, back, drop, sway=0):
+    """front の足を far px 踏み出し、反対の足を back px 引いて腰を落とす。0.25 秒は踏み出し足が浮く"""
+    def feet(f, b):
+        return {"r": f, "l": b} if front == "R" else {"r": b, "l": f}
+
+    return [(0, step()), (0.25, step(drop * 0.4, -sway, **feet((7, -far * 0.4), (0, back * 0.5)))),
+            (0.45, step(drop, sway, **feet((0, -far), (0, back)))),
+            (0.6, step(drop, sway, **feet((0, -far), (0, back)))), (0.8, step())]
+
+
+ATTACK_LEGS = {
+    "punch_right": lunge("L", 14, 10, 11, 2), "punch_left": lunge("R", 14, 10, 11, -2),
+    "slash": lunge("L", 18, 12, 16, 4), "slash_back": lunge("R", 18, 12, 16, -4),
+    "stab": lunge("R", 26, 16, 20),
+}
+
 # 搭乗: 身を屈めて右手を差し出す → 握り込んで胸へ引き上げる → ハッチを一度大きく開いて迎え、落ち着く
 # （手の位置は GrauwolfEntity の HAND_REACH / HAND_LIFT と対応。値はしゃがみ姿勢からの置き換え）
 def board_track(keys, make):
@@ -357,13 +398,66 @@ for t, pose in board:
 board = sorted(merged.items())
 
 # 召喚の登場: 脚を開いて降下 → 深く沈んで着地し踏ん張る → 立て直してから、いつもの片膝でハッチを開ける
-deploy_fall = [(t, frame(drop=8, lean=lean, arm=(arm, arm), feet=((20, -6), (13, 10))))
-               for t, lean, arm in ((0, -6, -30), (0.3, -8, -36), (0.6, -6, -30))]
-deploy_land = timeline(2.0, 0.05,
-                       drop=[(0, 6), (0.15, 27), (0.3, 23), (0.45, 25), (0.95, 24), (1.65, -0.5), (2.0, 0)],
-                       lean=[(0, -8), (0.15, -24), (0.4, -18), (0.95, -19), (1.65, 4), (2.0, 0)],
-                       arm=[(0, -30), (0.15, 34), (0.45, 26), (0.95, 28), (1.65, -6), (2.0, 0)])
+def deploy_frame(t):
+    def at(*keys):
+        return track(t, list(keys))
+
+    k = at((0, 0), (0.12, 1), (0.9, 1), (1.6, 0))  # 片膝の度合い
+    lean = at((0, -6), (0.12, -58), (0.3, -55), (0.9, -53), (1.45, -26), (1.7, -22), (2.0, 0))
+    roll = at((0, 0), (0.12, -12), (0.9, -12), (1.45, 0))  # 右肩を落として拳を地面まで届かせる
+    right = at((0, 171), (0.12, 63), (0.3, 60), (0.9, 58), (1.45, 34), (1.7, 28), (2.0, 0))  # 振り上げた右拳を打ち下ろす
+    left = at((0, -30), (0.12, 14), (0.9, 18), (1.45, 34), (1.7, 28), (2.0, 0))  # 起き上がりは腕を重く垂らす
+    pose = frame(drop=at((0, 8), (0.12, CROUCH), (0.9, CROUCH), (1.45, 9), (1.7, 7), (2.0, 0)), lean=lean, k=k,
+                 roll=roll, feet=((0, 0), (0, FRONT_FOOT * k)), arm=(right, left), hatch=0)
+    pose["Lower arm"] = rx(at((0, 45), (0.12, -28), (0.9, -25), (1.45, 25), (2.0, 0)))
+    pose["Lower_arm2"] = rx(at((0, 0), (0.12, 40), (0.9, 35), (1.45, 25), (2.0, 0)))
+    return pose
+
+
+def fall_frame(lean, sway):  # 降下中: 右拳を頭上に振りかぶる
+    pose = frame(drop=8, lean=lean, arm=(171 + sway - lean, -30 + sway - lean), feet=((20, -6), (13, 10)))
+    pose["Lower arm"] = rx(45)
+    return pose
+
+
+# 着地: 右膝と右拳を叩き付けて静止 → 胸を張って一気に起き上がる
+deploy_fall = [(t, fall_frame(lean, sway)) for t, lean, sway in ((0, -6, 0), (0.3, -8, -5), (0.6, -6, 0))]
+deploy_land = [(i / 20, deploy_frame(i / 20)) for i in range(41)]
 deploy_land += [(round(t + 2.0, 3), pose) for t, pose in crouch if t > 0]
+KEEP = bb.get("animations", [])
+# 泳ぎ: 前傾して腕を交互にかき、脚はばた足。操縦席の視点がずれないよう胴は寝かせ切らない
+def swim_frame(p, lean, reach, stroke, elbow, kick, lift):
+    w = 2 * math.pi * p
+    s = math.sin(w)
+    pose = frame(lean=lean + 1.5 * math.cos(2 * w), roll=3 * s if stroke > 30 else 0,
+                 feet=((lift + kick * s, 6 + kick * s), (lift - kick * s, 6 - kick * s)), toe=(25, 25),
+                 arm=(reach + stroke * math.cos(w) - lean, reach - stroke * math.cos(w) - lean))
+    pose["Lower arm"] = rx(elbow + elbow * 0.7 * s)
+    pose["Lower_arm2"] = rx(elbow - elbow * 0.7 * s)
+    return pose
+swim = [(i / 20 * 1.6, swim_frame(i % 20 / 20, -22, 60, 70, 30, 7, 14)) for i in range(21)]
+swim_idle = [(i / 20 * 3.0, swim_frame(i % 20 / 20, -6, 35, 10, 25, 4, 9)) for i in range(21)]
+# 大破: 被弾でのけぞる → よろける → 右膝から崩れ落ち、前のめりに傾いて力尽きる
+def destroyed_frame(t):
+    def at(*keys):
+        return track(t, list(keys))
+
+    a = at((0, 0), (0.45, 0.12), (0.7, 0.1), (1.2, 1))  # 片膝の度合い
+    hop = 7 * math.sin(math.pi * a)
+    lean = at((0, 0), (0.1, 10), (0.45, -6), (0.7, 4), (1.2, -16), (1.5, -48), (1.8, -40), (2.2, -43))
+    arms = (at((0, 0), (0.1, -30), (0.5, 25), (1.2, 4), (1.6, 18), (2.2, 12)),   # 腕は胴の傾きに付けず垂らす
+            at((0, 0), (0.1, -45), (0.5, -10), (1.2, 30), (1.6, 6), (2.2, 10)))
+    pose = frame(drop=CROUCH * a + at((0, 0), (0.1, -0.5), (0.3, 3), (0.7, 1), (1.2, 0), (1.35, 2), (1.6, 0)),
+                 lean=lean, k=a, feet=((hop, 0), (hop, FRONT_FOOT * a)), arm=tuple(v - lean for v in arms),
+                 roll=at((0, 0), (0.45, 9), (0.7, -4), (1.2, -10), (1.6, -19), (2.2, -17)),
+                 hatch=at((1.3, 0), (1.5, 30), (1.8, 14), (2.2, 18)),
+                 bottom=at((1.4, 0), (1.7, -25), (2.2, -20)))
+    pose["Lower arm"] = rx(at((0, 0), (0.1, 30), (0.6, 10), (2.2, 5)))
+    pose["Lower_arm2"] = rx(at((0, 0), (0.1, 50), (0.6, 5), (1.6, 20), (2.2, 15)))
+    return pose
+
+
+destroyed = [(i / 10, destroyed_frame(i / 10)) for i in range(23)]
 bb["animations"] = [animation("deploy_fall", "loop", 0.6, deploy_fall), animation("deploy_land", "hold", 5.0, deploy_land),
                     animation("crouch", "hold", 3.0, crouch), animation("idle_empty", "loop", 6.0, empty),
                     animation("stand_up", "hold", 3.0, stand), animation("walk", "loop", 1.5, walk),
@@ -375,6 +469,14 @@ bb["animations"] = [animation("deploy_fall", "loop", 0.6, deploy_fall), animatio
                     animation("sneak", "hold", 0.5, sneak), animation("sneak_walk", "loop", 1.6, sneak_walk),
                     animation("punch_right", "once", 0.8, punch_right),
                     animation("punch_left", "once", 0.8, punch_left),
-                    animation("board", "once", 1.8, board)]
+                    animation("slash", "once", 0.8, slash),
+                    animation("slash_back", "once", 0.8, slash_back),
+                    animation("stab", "once", 0.8, stab),
+                    *[animation(n + "_legs", "once", 0.8, f) for n, f in ATTACK_LEGS.items()],
+                    animation("board", "once", 1.8, board),
+                    animation("destroyed", "hold", 2.2, destroyed),
+                    animation("swim", "loop", 1.6, swim), animation("swim_idle", "loop", 3.0, swim_idle)]
+if ONLY:
+    bb["animations"] = [a for a in KEEP if a["name"] != ONLY] + [a for a in bb["animations"] if a["name"] == ONLY]
 P.BB.write_text(json.dumps(bb, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
 print("ok", [a["name"] for a in bb["animations"]])

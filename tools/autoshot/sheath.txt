@@ -1,0 +1,26 @@
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/summon grauwolf:k7_grauwolf 0 -60 6 {Rotation:[180f,0f],Tags:["g"]}
+wait 130
+/item replace entity @e[tag=g] weapon.mainhand with minecraft:diamond_sword
+/tp @s 9 -59 6 facing 0 -57 6
+wait 30
+shot idle_right
+/tp @s -9 -59 6 facing 0 -57 6
+wait 30
+shot idle_left
+/tp @s 0 -59 14 facing 0 -57 6
+wait 30
+shot idle_back
+/tp @s 0 -59 -2 facing 0 -57 6
+wait 30
+shot idle_front
+/ride @s mount @e[tag=g,limit=1]
+camera back
+wait 200
+shot ridden
+camera front
+wait 20
+shot ridden_front

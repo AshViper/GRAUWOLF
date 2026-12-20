@@ -3,6 +3,7 @@ package com.grauwolf.client;
 
 import com.grauwolf.Grauwolf;
 import com.grauwolf.GrauwolfEntity;
+import com.grauwolf.MuzzlePayload;
 import com.grauwolf.PilotPayload;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
@@ -10,6 +11,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.api.distmarker.Dist;
@@ -34,9 +36,18 @@ public class GrauwolfControls {
     private static boolean riding;
     static final KeyMapping RELOAD = new KeyMapping("key.grauwolf.reload", InputConstants.KEY_R,
             "key.categories.grauwolf");
+    static final KeyMapping OPERATE = new KeyMapping("key.grauwolf.operate", InputConstants.KEY_V,
+            "key.categories.grauwolf");
+    static final KeyMapping ZOOM = new KeyMapping("key.grauwolf.zoom", InputConstants.KEY_B,
+            "key.categories.grauwolf");
+    private static boolean useHeld;
+    static boolean freeLook;
+    private static float freeYaw, freePitch; // 戻る時の視線
     private static boolean sneaking;
     private static boolean trigger;
     private static boolean aiming;
+    private static int rightShots, leftShots;
+    private static TaczState.CameraRecoil kick;
 
     @SubscribeEvent
     public static void tick(ClientTickEvent.Pre event) {
@@ -45,31 +56,66 @@ public class GrauwolfControls {
             mech.dashInput = mc.options.keySprint.isDown();
             mech.jumpInput = mc.options.keyJump.isDown();
             while (DISMOUNT.consumeClick()) PacketDistributor.sendToServer(new PilotPayload(PilotPayload.DISMOUNT));
+            // V を押している間はフリー視点。胴と腕は止まり、見回してコックピットを操作できる。離すと元の視線へ
+            if (OPERATE.isDown() != freeLook) {
+                if (!freeLook) {
+                    freeYaw = mc.player.getYRot();
+                    freePitch = mc.player.getXRot();
+                } else {
+                    mc.player.setYRot(freeYaw);
+                    mc.player.setXRot(freePitch);
+                }
+                freeLook = mech.freeLook = !freeLook;
+                PacketDistributor.sendToServer(new PilotPayload(freeLook ? PilotPayload.FREE_ON : PilotPayload.FREE_OFF));
+            }
             boolean sneak = mc.options.keyShift.isDown();
             if (sneak != sneaking || !riding) {
                 sneaking = sneak;
                 PacketDistributor.sendToServer(new PilotPayload(sneak ? PilotPayload.SNEAK_ON : PilotPayload.SNEAK_OFF));
             }
-            boolean armed = mc.screen == null && !GrauwolfRenderer.gun(mech).isEmpty();
+            // 撃ったら、その銃の TaCZ の反動を掛け直す
+            int right = mech.rightRecoil.shots, left = mech.leftRecoil.shots;
+            if (riding && right != rightShots) kick = TaczState.recoil(mech.getMainHandItem());
+            if (riding && left != leftShots) kick = TaczState.recoil(mech.getOffhandItem());
+            rightShots = right;
+            leftShots = left;
+            boolean armed = !freeLook && mc.screen == null && !GrauwolfRenderer.gun(mech).isEmpty();
             boolean fire = armed && mc.options.keyAttack.isDown();
+            if (!armed) Muzzle.offset = Muzzle.leftOffset = null;
+            else if (fire) {
+                if (Muzzle.offset != null) PacketDistributor.sendToServer(new MuzzlePayload(Muzzle.offset.toVector3f(), Muzzle.eye.toVector3f(), false));
+                if (Muzzle.leftOffset != null) PacketDistributor.sendToServer(new MuzzlePayload(Muzzle.leftOffset.toVector3f(), Muzzle.eye.toVector3f(), true));
+            }
+            // ツルハシは押している間ずっと振る（サーバーが間隔を決める）
+            if (riding && !freeLook && mc.screen == null && mech.mining() && mc.options.keyAttack.isDown()) {
+                PacketDistributor.sendToServer(new PilotPayload(PilotPayload.PUNCH));
+            }
             if (fire != trigger) {
                 trigger = fire;
                 PacketDistributor.sendToServer(new PilotPayload(fire ? PilotPayload.TRIGGER_ON : PilotPayload.TRIGGER_OFF));
             }
-            boolean aim = armed && mc.options.keyUse.isDown();
+            if (!mc.options.keyUse.isDown()) useHeld = false;
+            if (mc.screen != null || !mc.options.getCameraType().isFirstPerson() || mech.boarding()) Cockpit.target = -1;
+            if (Cockpit.target >= 0) mc.gui.setOverlayMessage(Cockpit.caption(), false);
+            boolean aim = (armed || !freeLook && mc.screen == null && com.grauwolf.PackWeapons.shield(mech.getMainHandItem()))
+                    && mc.options.keyUse.isDown() && Cockpit.target < 0 && !useHeld;
             if (aim != aiming) {
                 aiming = aim;
                 PacketDistributor.sendToServer(new PilotPayload(aim ? PilotPayload.AIM_ON : PilotPayload.AIM_OFF));
             }
             while (RELOAD.consumeClick()) PacketDistributor.sendToServer(new PilotPayload(PilotPayload.RELOAD));
+            while (ZOOM.consumeClick()) PacketDistributor.sendToServer(new PilotPayload(PilotPayload.ZOOM));
             // バニラの「Shiftで降りる」表示を差し替える
             if (!riding) mc.gui.setOverlayMessage(Component.translatable("message.grauwolf.dismount",
                     DISMOUNT.getTranslatedKeyMessage()), false);
             riding = true;
         } else {
-            riding = trigger = aiming = false;
+            riding = trigger = aiming = freeLook = false;
+            kick = null;
+            Cockpit.target = -1;
             while (DISMOUNT.consumeClick()) { }
             while (RELOAD.consumeClick()) { }
+            while (ZOOM.consumeClick()) { }
         }
     }
 
@@ -78,6 +124,7 @@ public class GrauwolfControls {
     public static void frame(RenderFrameEvent.Pre event) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
+        if (kick != null && player != null && !mc.isPaused()) kick.apply(player);
         if (player != null && !mc.isPaused() && player.getVehicle() instanceof GrauwolfEntity mech && mech.boarding()) {
             lookWhileBoarding(player, mech, event.getPartialTick().getGameTimeDeltaTicks());
         }
@@ -105,7 +152,19 @@ public class GrauwolfControls {
         event.setCanceled(true);
         event.setSwingHand(false);
         // 機体が銃を持っている時の左クリックは射撃（tick で引き金を送る）
-        if (GrauwolfRenderer.gun(mech).isEmpty()) PacketDistributor.sendToServer(new PilotPayload(PilotPayload.PUNCH));
+        if (!freeLook && GrauwolfRenderer.gun(mech).isEmpty() && !mech.mining()) PacketDistributor.sendToServer(new PilotPayload(PilotPayload.PUNCH));
+    }
+
+    // ボタンやレバーを狙った右クリックは操作にする。押しっぱなしで連打しない
+    @SubscribeEvent
+    public static void operate(InputEvent.InteractionKeyMappingTriggered event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (!event.isUseItem() || mc.player == null || !(mc.player.getVehicle() instanceof GrauwolfEntity)
+                || Cockpit.target < 0 && !useHeld) return;
+        event.setCanceled(true);
+        event.setSwingHand(false);
+        if (!useHeld) Cockpit.press();
+        useHeld = true;
     }
 
     // TaCZ は銃を持っている間の右クリックを照準に使うので、機体に持たせる時はこちらで触る
@@ -120,6 +179,20 @@ public class GrauwolfControls {
         event.setCanceled(true);
         event.setSwingHand(false);
         mc.gameMode.interact(mc.player, hit.getEntity(), event.getHand());
+    }
+
+    // lrtactical の近接武器は右クリックを強攻撃に使い、上の use まで届かないので、マウス入力の段階で機体に持たせる
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void giveMelee(InputEvent.MouseButton.Pre event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (event.getAction() != InputConstants.PRESS || mc.screen != null || mc.player == null || mc.gameMode == null
+                || mc.player.isPassenger() || !mc.options.keyUse.matchesMouse(event.getButton())
+                || !(mc.hitResult instanceof EntityHitResult hit)
+                || !com.grauwolf.PackWeapons.melee(mc.player.getMainHandItem())) return;
+        Entity target = hit.getEntity() instanceof PartEntity<?> part ? part.getParent() : hit.getEntity();
+        if (!(target instanceof GrauwolfEntity)) return;
+        event.setCanceled(true);
+        mc.gameMode.interact(mc.player, hit.getEntity(), InteractionHand.MAIN_HAND);
     }
 
     // 近くの機体の動きと登場の着地で画面を揺らす
@@ -141,10 +214,10 @@ public class GrauwolfControls {
                 event.setRoll(event.getRoll() + Mth.sin(since * 1.4F) * 0.6F * power);
             }
             float age = mech.impactAge() + (float) event.getPartialTick();
-            if (mech.impactAge() < 0 || age > 18) continue;
-            float power = (1 - age / 18) * distance;
-            event.setPitch(event.getPitch() + Mth.sin(age * 2.3F) * 3 * power);
-            event.setRoll(event.getRoll() + Mth.sin(age * 1.7F) * 2 * power);
+            if (mech.impactAge() < 0 || age > 24) continue;
+            float power = (1 - age / 24) * distance;
+            event.setPitch(event.getPitch() + Mth.sin(age * 2.3F) * 5 * power);
+            event.setRoll(event.getRoll() + Mth.sin(age * 1.7F) * 3 * power);
         }
     }
 

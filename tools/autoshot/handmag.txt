@@ -1,0 +1,30 @@
+# AK47: 左手が弾倉の動きに合わせる（正面）
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/summon grauwolf:k7_grauwolf 0 -60 0 {Rotation:[0f,0f],Tags:["g"]}
+wait 130
+/item replace entity @e[tag=g] weapon.mainhand with tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:ak47",GunFireMode:"SEMI",GunCurrentAmmoCount:2,HasBulletInBarrel:1b}]
+/ride @s mount @e[tag=g,limit=1]
+wait 180
+camera front
+wait 20
+shot h0
+key key.grauwolf.reload
+wait 5
+shot h1
+wait 5
+shot h2
+wait 5
+shot h3
+wait 5
+shot h4
+wait 5
+shot h5
+wait 5
+shot h6
+wait 5
+shot h7
+wait 5
+shot h8

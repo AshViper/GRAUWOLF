@@ -18,6 +18,9 @@ public record PilotPayload(int action) implements CustomPacketPayload {
     public static final int AIM_ON = 6;
     public static final int AIM_OFF = 7;
     public static final int RELOAD = 8;
+    public static final int FREE_ON = 9;
+    public static final int FREE_OFF = 10;
+    public static final int ZOOM = 11;
     public static final Type<PilotPayload> TYPE =
             new Type<>(ResourceLocation.fromNamespaceAndPath(Grauwolf.MODID, "pilot"));
     public static final StreamCodec<ByteBuf, PilotPayload> CODEC =
@@ -30,11 +33,13 @@ public record PilotPayload(int action) implements CustomPacketPayload {
 
     static void handle(PilotPayload payload, IPayloadContext context) {
         if (!(context.player().getVehicle() instanceof GrauwolfEntity mech)) return;
-        if (payload.action == DISMOUNT) mech.dismountPilot(context.player());
+        if (payload.action == DISMOUNT) mech.dismountPilot();
         else if (payload.action == PUNCH) mech.punch();
         else if (payload.action == TRIGGER_ON || payload.action == TRIGGER_OFF) mech.setTrigger(payload.action == TRIGGER_ON);
         else if (payload.action == AIM_ON || payload.action == AIM_OFF) mech.setAiming(payload.action == AIM_ON);
         else if (payload.action == RELOAD) mech.reloadGun();
+        else if (payload.action == ZOOM) MechGun.zoom(mech);
+        else if (payload.action == FREE_ON || payload.action == FREE_OFF) mech.freeLook = payload.action == FREE_ON;
         else mech.setSneaking(payload.action == SNEAK_ON);
     }
 }

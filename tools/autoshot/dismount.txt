@@ -1,0 +1,36 @@
+# 降車アニメーション（左Alt）。しゃがむ30t → unboard36t
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/tp @s 0 -60 0 0 5
+/summon grauwolf:k7_grauwolf 0 -60 8 {Rotation:[0f,0f],Tags:["g"]}
+wait 70
+/ride @s mount @e[tag=g,limit=1]
+wait 140
+camera back
+look 90 10
+wait 20
+shot stand
+key key.grauwolf.dismount 3
+wait 10
+shot kneel
+wait 14
+shot kneeled
+wait 8
+shot hatch
+wait 12
+shot lift
+wait 10
+shot carry
+wait 10
+shot set_down
+wait 30
+camera first
+shot after_first
+/data get entity @s Pos
+/data get entity @e[tag=g,limit=1] Pos
+# 降りた後を横から
+/tp @s 12 -60 10 90 -5
+wait 20
+shot after_side

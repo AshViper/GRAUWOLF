@@ -1,0 +1,46 @@
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/summon grauwolf:k7_grauwolf 0 -60 0 {Rotation:[0f,0f],Tags:["g"]}
+wait 130
+/item replace entity @e[tag=g] weapon.mainhand with minecraft:diamond_sword
+/ride @s mount @e[tag=g,limit=1]
+camera back
+wait 200
+wait 50
+key key.attack
+down key.grauwolf.operate
+look 0 89
+wait 13
+shot top_right
+wait 20
+look 0 0
+wait 3
+up key.grauwolf.operate
+wait 50
+key key.attack
+wait 28
+key key.attack
+down key.grauwolf.operate
+look 0 89
+wait 13
+shot top_left
+wait 20
+look 0 0
+wait 3
+up key.grauwolf.operate
+wait 50
+key key.attack
+wait 28
+key key.attack
+wait 28
+key key.attack
+down key.grauwolf.operate
+look 0 89
+wait 13
+shot top_stab
+wait 20
+look 0 0
+wait 3
+up key.grauwolf.operate

@@ -1,0 +1,48 @@
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+hud off
+/kill @e[type=!player]
+/summon grauwolf:k7_grauwolf 17.5 -60 20 {Rotation:[180f,0f],NoAI:1b}
+/summon grauwolf:k7_grauwolf 12.5 -60 20 {Rotation:[180f,0f],NoAI:1b,Paint:"white"}
+/summon grauwolf:k7_grauwolf 7.5 -60 20 {Rotation:[180f,0f],NoAI:1b,Paint:"orange"}
+/summon grauwolf:k7_grauwolf 2.5 -60 20 {Rotation:[180f,0f],NoAI:1b,Paint:"light_blue"}
+/summon grauwolf:k7_grauwolf -2.5 -60 20 {Rotation:[180f,0f],NoAI:1b,Paint:"yellow"}
+/summon grauwolf:k7_grauwolf -7.5 -60 20 {Rotation:[180f,0f],NoAI:1b,Paint:"lime"}
+/summon grauwolf:k7_grauwolf -12.5 -60 20 {Rotation:[180f,0f],NoAI:1b,Paint:"pink"}
+/summon grauwolf:k7_grauwolf -17.5 -60 20 {Rotation:[180f,0f],NoAI:1b,Paint:"gray"}
+/tp @s 0 -59 0 0 0
+wait 60
+shot row1
+/kill @e[type=!player]
+/summon grauwolf:k7_grauwolf 17.5 -60 20 {Rotation:[180f,0f],NoAI:1b,Paint:"light_gray"}
+/summon grauwolf:k7_grauwolf 12.5 -60 20 {Rotation:[180f,0f],NoAI:1b,Paint:"cyan"}
+/summon grauwolf:k7_grauwolf 7.5 -60 20 {Rotation:[180f,0f],NoAI:1b,Paint:"purple"}
+/summon grauwolf:k7_grauwolf 2.5 -60 20 {Rotation:[180f,0f],NoAI:1b,Paint:"blue"}
+/summon grauwolf:k7_grauwolf -2.5 -60 20 {Rotation:[180f,0f],NoAI:1b,Paint:"brown"}
+/summon grauwolf:k7_grauwolf -7.5 -60 20 {Rotation:[180f,0f],NoAI:1b,Paint:"green"}
+/summon grauwolf:k7_grauwolf -12.5 -60 20 {Rotation:[180f,0f],NoAI:1b,Paint:"red"}
+/summon grauwolf:k7_grauwolf -17.5 -60 20 {Rotation:[180f,0f],NoAI:1b,Paint:"black"}
+/tp @s 0 -59 0 0 0
+wait 60
+shot row2
+/kill @e[type=!player]
+/summon grauwolf:k7_grauwolf 0 -60 6 {Rotation:[180f,0f],NoAI:1b,Tags:["g"]}
+/tp @s 0 -60 2.5 0 -20
+/gamemode survival
+/item replace entity @s weapon.mainhand with minecraft:red_dye 2
+wait 60
+shot before
+key key.use
+wait 20
+/data get entity @e[tag=g,limit=1] Paint
+/data get entity @s SelectedItem
+shot dyed
+/item replace entity @s weapon.mainhand with minecraft:water_bucket
+wait 10
+key key.use
+wait 20
+/data get entity @e[tag=g,limit=1] Paint
+/data get entity @s SelectedItem
+shot washed

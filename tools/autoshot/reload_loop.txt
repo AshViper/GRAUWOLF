@@ -1,0 +1,99 @@
+# 1発ずつ込める銃（m870/kar98）のリロード。銃は右クリックで持たせる
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/gamemode creative
+/clear
+/tp @s 0 -60 0 0 0
+/give @s tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:m870",GunFireMode:"SEMI",GunCurrentAmmoCount:2,HasBulletInBarrel:1b}]
+/summon grauwolf:k7_grauwolf 0 -60 8 {Rotation:[0f,0f],Tags:["m870"]}
+wait 70
+/tp @s 0 -60 5.5 0 0
+wait 20
+key key.use
+wait 20
+/give @s tacz:ammo[minecraft:custom_data={AmmoId:"tacz:12g"}] 30
+/gamemode survival
+/ride @s mount @e[tag=m870,limit=1]
+wait 130
+camera first
+look 0 0
+wait 10
+key key.attack 3
+wait 30
+camera front
+look 25 5
+wait 30
+shot m870_0
+key key.grauwolf.reload
+wait 8
+shot m870_1
+wait 8
+shot m870_2
+wait 8
+shot m870_3
+wait 8
+shot m870_4
+wait 8
+shot m870_5
+wait 8
+shot m870_6
+wait 8
+shot m870_7
+wait 8
+shot m870_8
+wait 80
+shot m870_done
+/data get entity @e[tag=m870,limit=1] HandItems
+key key.grauwolf.dismount
+wait 60
+camera first
+/kill @e[type=!player]
+/gamemode creative
+/clear
+/tp @s 20 -60 0 0 0
+/give @s tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:kar98",GunFireMode:"SEMI",GunCurrentAmmoCount:2,HasBulletInBarrel:1b}]
+/summon grauwolf:k7_grauwolf 20 -60 8 {Rotation:[0f,0f],Tags:["kar98"]}
+wait 70
+/tp @s 20 -60 5.5 0 0
+wait 20
+key key.use
+wait 20
+/give @s tacz:ammo[minecraft:custom_data={AmmoId:"tacz:792x57"}] 30
+/gamemode survival
+/ride @s mount @e[tag=kar98,limit=1]
+wait 130
+camera first
+look 0 0
+wait 10
+key key.attack 3
+wait 30
+camera front
+look 25 5
+wait 30
+shot kar98_0
+key key.grauwolf.reload
+wait 8
+shot kar98_1
+wait 8
+shot kar98_2
+wait 8
+shot kar98_3
+wait 8
+shot kar98_4
+wait 8
+shot kar98_5
+wait 8
+shot kar98_6
+wait 8
+shot kar98_7
+wait 8
+shot kar98_8
+wait 80
+shot kar98_done
+/data get entity @e[tag=kar98,limit=1] HandItems
+key key.grauwolf.dismount
+wait 60
+camera first
+/kill @e[type=!player]

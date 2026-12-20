@@ -1,0 +1,24 @@
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/tp @s 0 -60 0 0 6
+wait 40
+/give @s grauwolf:call_beacon
+wait 20
+key key.use
+wait 2
+/tp @s 0 -60 0 0 -55
+wait 18
+shot 01_orb
+wait 14
+shot 02_orb_near
+wait 10
+shot 03_burst
+wait 10
+shot 04_drop
+/tp @s 0 -60 0 0 0
+wait 20
+shot 05_impact
+wait 40
+shot 06_rise

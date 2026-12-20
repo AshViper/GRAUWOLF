@@ -1,0 +1,109 @@
+# 閃光盾の構え。f=正面(前方カメラ) d=斜め上 s=右横。構えを V で撮るには GrauwolfControls の !freeLook を一時的に外す
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/tp @s 0 -60 0 0 0
+/summon grauwolf:k7_grauwolf 0 -60 0 {Rotation:[0f,0f],Tags:["g"]}
+wait 120
+/item replace entity @e[tag=g] weapon.mainhand with lrtactical:flash_shield
+/ride @s mount @e[tag=g,limit=1]
+wait 150
+hud off
+look 0 0
+wait 20
+camera front
+look 0 0
+wait 8
+shot 1idle_f
+key key.grauwolf.operate
+wait 4
+look 45 -20
+wait 8
+shot 1idle_d
+camera back
+look 90 5
+wait 8
+shot 1idle_s
+camera front
+look 100 0
+wait 8
+shot 1idle_sl
+look -100 0
+wait 8
+shot 1idle_sr
+camera back
+look 0 0
+wait 4
+key key.grauwolf.operate
+wait 10
+down key.use
+wait 20
+camera front
+look 0 0
+wait 8
+shot 2guard_f
+key key.grauwolf.operate
+wait 4
+look 45 -20
+wait 8
+shot 2guard_d
+camera back
+look 90 5
+wait 8
+shot 2guard_s
+camera front
+look 100 0
+wait 8
+shot 2guard_sl
+look -100 0
+wait 8
+shot 2guard_sr
+camera back
+look 0 0
+wait 4
+key key.grauwolf.operate
+wait 10
+up key.use
+wait 30
+camera front
+look 0 0
+down key.forward
+wait 16
+shot 3walk_f
+up key.forward
+wait 40
+key key.attack
+wait 9
+shot 4wind_f
+wait 40
+key key.grauwolf.operate
+camera back
+look 90 5
+wait 6
+key key.attack
+wait 9
+shot 4wind_s
+wait 40
+look 0 0
+wait 4
+key key.grauwolf.operate
+camera front
+wait 10
+key key.attack
+wait 15
+shot 5bash_f
+wait 40
+key key.grauwolf.operate
+camera back
+look 90 5
+wait 6
+key key.attack
+wait 15
+shot 5bash_s
+wait 40
+look 0 0
+wait 4
+key key.grauwolf.operate
+camera front
+wait 10

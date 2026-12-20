@@ -1,0 +1,22 @@
+# TaCZ の反動: 撃つと操縦者の視点が上がる（Rotation の 2 番目が負に動く）
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/summon grauwolf:k7_grauwolf 0 -60 0 {Rotation:[0f,0f],Tags:["g"]}
+wait 130
+/item replace entity @e[tag=g] weapon.mainhand with tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:uzi",GunFireMode:"AUTO",GunCurrentAmmoCount:20,HasBulletInBarrel:1b}]
+/item replace entity @e[tag=g] weapon.offhand with tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:deagle",GunFireMode:"SEMI",GunCurrentAmmoCount:7,HasBulletInBarrel:1b}]
+/ride @s mount @e[tag=g,limit=1]
+wait 200
+look 0 0
+wait 5
+/data get entity @s Rotation
+key key.attack 2
+wait 20
+/data get entity @s Rotation
+look 0 0
+wait 5
+key key.attack 30
+wait 20
+/data get entity @s Rotation

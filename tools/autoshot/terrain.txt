@@ -1,0 +1,51 @@
+# 足の地形追従と下り段差。右足だけ 1 段高い所 → 階段を下る → 上る
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/fill -6 -60 -6 -1 -60 3 minecraft:stone
+/tp @s 0.3 -60 -8 0 5
+/summon grauwolf:k7_grauwolf 0.3 -60 0 {Rotation:[0f,0f],Tags:["g"]}
+wait 70
+/ride @s mount @e[tag=g,limit=1]
+wait 140
+camera front
+look 0 15
+wait 30
+shot ledge_front
+camera back
+wait 10
+shot ledge_back
+camera first
+/ride @s dismount
+wait 5
+/kill @e[tag=g]
+/fill -6 -60 -6 -1 -60 3 minecraft:air
+/fill 36 -60 -6 44 -58 3 minecraft:stone
+/fill 36 -60 4 44 -59 7 minecraft:stone
+/fill 36 -60 8 44 -60 11 minecraft:stone
+/tp @s 40 -57 -8 0 5
+/summon grauwolf:k7_grauwolf 40 -57 -1 {Rotation:[0f,0f],Tags:["g"]}
+wait 70
+/ride @s mount @e[tag=g,limit=1]
+wait 140
+camera back
+look 0 20
+wait 10
+shot top
+down key.forward
+wait 18
+shot down1
+/data get entity @e[tag=g,limit=1] Pos
+wait 14
+shot down2
+wait 14
+shot down3
+wait 30
+up key.forward
+wait 20
+shot bottom
+/data get entity @e[tag=g,limit=1] Pos
+look 90 5
+wait 15
+shot bottom_side

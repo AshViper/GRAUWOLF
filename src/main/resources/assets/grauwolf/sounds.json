@@ -69,54 +69,6 @@
       "grauwolf:punch_hit_2"
     ]
   },
-  "voice_pilot": {
-    "subtitle": "subtitles.grauwolf.voice_pilot",
-    "sounds": [
-      "grauwolf:voice/pilot"
-    ]
-  },
-  "voice_ready": {
-    "subtitle": "subtitles.grauwolf.voice_ready",
-    "sounds": [
-      "grauwolf:voice/ready"
-    ]
-  },
-  "voice_dismount": {
-    "subtitle": "subtitles.grauwolf.voice_dismount",
-    "sounds": [
-      "grauwolf:voice/dismount"
-    ]
-  },
-  "voice_drop": {
-    "subtitle": "subtitles.grauwolf.voice_drop",
-    "sounds": [
-      "grauwolf:voice/drop"
-    ]
-  },
-  "voice_hatch": {
-    "subtitle": "subtitles.grauwolf.voice_hatch",
-    "sounds": [
-      "grauwolf:voice/hatch"
-    ]
-  },
-  "voice_damage": {
-    "subtitle": "subtitles.grauwolf.voice_damage",
-    "sounds": [
-      "grauwolf:voice/damage"
-    ]
-  },
-  "voice_warning": {
-    "subtitle": "subtitles.grauwolf.voice_warning",
-    "sounds": [
-      "grauwolf:voice/warning"
-    ]
-  },
-  "voice_critical": {
-    "subtitle": "subtitles.grauwolf.voice_critical",
-    "sounds": [
-      "grauwolf:voice/critical"
-    ]
-  },
   "jump": {
     "subtitle": "subtitles.grauwolf.jump",
     "sounds": [

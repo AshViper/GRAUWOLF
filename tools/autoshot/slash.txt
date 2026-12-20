@@ -1,0 +1,127 @@
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/summon grauwolf:k7_grauwolf 0 -60 0 {Rotation:[0f,0f],Tags:["g"]}
+wait 130
+/item replace entity @e[tag=g] weapon.mainhand with minecraft:diamond_sword
+/ride @s mount @e[tag=g,limit=1]
+camera back
+wait 200
+wait 40
+key key.attack
+down key.grauwolf.operate
+look 80 35
+wait 8
+shot right_windup
+wait 15
+look 0 0
+wait 3
+up key.grauwolf.operate
+wait 40
+key key.attack
+down key.grauwolf.operate
+look 80 35
+wait 13
+shot right_strike
+wait 15
+look 0 0
+wait 3
+up key.grauwolf.operate
+wait 40
+key key.attack
+down key.grauwolf.operate
+look 80 35
+wait 18
+shot right_follow
+wait 15
+look 0 0
+wait 3
+up key.grauwolf.operate
+wait 40
+key key.attack
+wait 18
+key key.attack
+down key.grauwolf.operate
+look 80 35
+wait 8
+shot left_windup
+wait 15
+look 0 0
+wait 3
+up key.grauwolf.operate
+wait 40
+key key.attack
+wait 18
+key key.attack
+down key.grauwolf.operate
+look 80 35
+wait 13
+shot left_strike
+wait 15
+look 0 0
+wait 3
+up key.grauwolf.operate
+wait 40
+key key.attack
+wait 18
+key key.attack
+down key.grauwolf.operate
+look 80 35
+wait 18
+shot left_follow
+wait 15
+look 0 0
+wait 3
+up key.grauwolf.operate
+wait 40
+key key.attack
+wait 18
+key key.attack
+wait 18
+key key.attack
+down key.grauwolf.operate
+look 80 35
+wait 8
+shot stab_windup
+wait 15
+look 0 0
+wait 3
+up key.grauwolf.operate
+wait 40
+key key.attack
+wait 18
+key key.attack
+wait 18
+key key.attack
+down key.grauwolf.operate
+look 80 35
+wait 13
+shot stab_strike
+wait 15
+look 0 0
+wait 3
+up key.grauwolf.operate
+wait 40
+key key.attack
+wait 18
+key key.attack
+wait 18
+key key.attack
+down key.grauwolf.operate
+look 80 35
+wait 18
+shot stab_follow
+wait 15
+look 0 0
+wait 3
+up key.grauwolf.operate
+wait 40
+/summon iron_golem 0 -60 7 {NoAI:1b,Tags:["t"]}
+wait 20
+key key.attack
+wait 30
+/data get entity @e[tag=t,limit=1] Health
+/data get entity @e[tag=g,limit=1] Pos
+/data get entity @e[tag=g,limit=1] Rotation
+/data get entity @e[tag=t,limit=1] Pos

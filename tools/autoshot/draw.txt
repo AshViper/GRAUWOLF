@@ -1,0 +1,33 @@
+# 無人時は右肩の後ろに銃口を下にして背負い、乗った後に取り出して構える（run/autoshot/mods に TaCZ が必要）
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+/summon grauwolf:k7_grauwolf 0 -60 0 {Rotation:[0f,0f],Tags:["g"]}
+wait 120
+/item replace entity @e[tag=g] weapon.mainhand with tacz:modern_kinetic_gun[minecraft:custom_data={GunId:"tacz:ak47",GunFireMode:"AUTO",GunCurrentAmmoCount:30,HasBulletInBarrel:1b}]
+hud off
+/tp @s -9 -56 0 270 5
+wait 30
+shot idle_side
+/tp @s -5 -55 -8 328 8
+wait 20
+shot idle_back
+# 右後ろから見る操縦者以外の視点は無いので、機体の向きを保ったまま後ろカメラで撮る
+/ride @s mount @e[tag=g,limit=1]
+camera back
+wait 45
+look 50 10
+shot seated
+wait 55
+shot reach
+wait 7
+shot grab
+wait 7
+shot bring
+wait 20
+shot ready
+camera first
+look 0 0
+wait 10
+shot cockpit

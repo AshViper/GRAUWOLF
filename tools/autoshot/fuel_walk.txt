@@ -1,0 +1,40 @@
+/gamerule doMobSpawning false
+/time set noon
+/weather clear
+/kill @e[type=!player]
+hud off
+/summon grauwolf:k7_grauwolf 0 -60 6 {Rotation:[0f,0f],Tags:["g"]}
+/tp @s 0 -60 2.5 0 0
+/gamemode survival
+wait 200
+hud on
+/ride @s mount @e[tag=g,limit=1]
+wait 200
+/say WALK_START
+/data get entity @e[tag=g,limit=1] Fuel
+/data get entity @e[tag=g,limit=1] Pos
+down key.forward
+wait 60
+up key.forward
+wait 30
+/say WALK_END
+/data get entity @e[tag=g,limit=1] Fuel
+/data get entity @e[tag=g,limit=1] Pos
+shot hud_fuel
+/data merge entity @e[tag=g,limit=1] {Fuel:2000}
+wait 20
+shot hud_low
+/data merge entity @e[tag=g,limit=1] {Fuel:0}
+wait 30
+/say EMPTY_START
+/data get entity @e[tag=g,limit=1] Fuel
+/data get entity @e[tag=g,limit=1] Pos
+down key.forward
+wait 60
+up key.forward
+wait 30
+/say EMPTY_END
+/data get entity @e[tag=g,limit=1] Fuel
+/data get entity @e[tag=g,limit=1] Pos
+shot hud_empty
+/execute if entity @s[nbt={RootVehicle:{}}] run say STILL_RIDING
